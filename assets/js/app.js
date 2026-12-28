@@ -245,10 +245,10 @@
 
   const ARCH_DATA = {
     edge: {
-      title: "1. Hardware, Machines & Legacy Sources",
-      desc: "Connect existing PLCs, temperature sensors, CNCs, solar inverters, weighbridges, barcode scanners, or Tally/Excel exports without replacing your hardware.",
+      title: "1. Hardware, SCADA, PLCs & Legacy Sources",
+      desc: "Connect existing SCADA systems, PLCs (Siemens, Allen-Bradley, Delta, Mitsubishi, Omron), HMIs, sensors, CNCs, solar inverters, weighbridges, or Tally/Excel exports without replacing your hardware.",
       bullets: [
-        "Industrial protocols: MQTT, Modbus TCP/RTU, RS-232/485, BLE, Serial & HTTP",
+        "Industrial protocols: SCADA / OPC UA, Modbus TCP/RTU, MQTT, RS-232/485, BLE & HTTP",
         "Zero-disruption local gateway buffers data safely during internet outages",
         "Works for new OEM smart machines and retrofit factory floors"
       ],
@@ -624,6 +624,7 @@ Preview First -> Working 2-3 screen link in days`
   if (ticker) {
     const phrases = [
       "IoT, Embedded & Machine Automation",
+      "SCADA, PLC & Factory Monitoring",
       "Mobile App (iOS/Android)",
       "Custom Web & Admin Portals",
       "AI Workflow & WhatsApp Automation",
