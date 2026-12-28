@@ -547,7 +547,7 @@ Preview First -> Working 2-3 screen link in days`
           }
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = "Request Free Interactive Preview";
+          submitBtn.textContent = "Start Phase 1 — Pay Later";
         }
         return;
       }
