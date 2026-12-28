@@ -13,7 +13,7 @@ window.NEXZAS_CONFIG = {
   whatsappNumber: "",
   whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to discuss a project and start Phase 1 (Pay Later).",
   locationLabel: "Serving International Clients Worldwide (US, UK, EU, UAE, APAC)",
-  workingHours: "Mon – Sat · Flexible Global Timezone Overlap",
+  workingHours: "24/7 Available · Worldwide Timezone Support",
   // Optional: paste your Formspree or Web3Forms HTTPS endpoint to receive inquiries directly.
   // Leave blank to use the built-in instant Email / WhatsApp handoff confirmation.
   formEndpoint: "",
