@@ -8,7 +8,7 @@
     brandName: "Nexzas Intelligence",
     email: "hello@nexzasintelligence.com",
     whatsappNumber: "",
-    whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to request a free interactive preview.",
+    whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to start Phase 1 (Pay Later).",
     formEndpoint: ""
   };
 
@@ -31,7 +31,7 @@
       el.target = "_blank";
       el.rel = "noopener noreferrer";
     } else {
-      const subject = encodeURIComponent("Free Interactive Preview Request — Nexzas Intelligence");
+      const subject = encodeURIComponent("Phase 1 Inquiry (Pay Later) — Nexzas Intelligence");
       el.href = `mailto:${cfg.email}?subject=${subject}`;
     }
   });
@@ -209,7 +209,7 @@
         telemetryTempStatus.classList.add("warn");
       } else {
         telemetryTemp.textContent = `${(3.8 + Math.random() * 0.6).toFixed(1)} °C`;
-        telemetryTempStatus.textContent = "● Within FSSAI range (2–6 °C)";
+        telemetryTempStatus.textContent = "● Safe cold-chain range (2–6 °C)";
         telemetryTempStatus.classList.remove("warn");
       }
       telemetryUptime.textContent = `${(99.2 + Math.random() * 0.6).toFixed(1)}%`;
@@ -246,7 +246,7 @@
   const ARCH_DATA = {
     edge: {
       title: "1. Hardware, SCADA, PLCs & Legacy Sources",
-      desc: "Connect existing SCADA systems, PLCs (Siemens, Rockwell/Allen-Bradley, Schneider Electric, Mitsubishi, ABB, Omron, Delta, Beckhoff, Keyence, Phoenix Contact), HMIs, sensors, or Tally/Excel exports without replacing your hardware.",
+      desc: "Connect existing SCADA systems, PLCs (Siemens, Rockwell/Allen-Bradley, Schneider Electric, Mitsubishi, ABB, Omron, Delta, Beckhoff, Keyence, Phoenix Contact), HMIs, sensors, or ERP/spreadsheet exports without replacing your hardware.",
       bullets: [
         "Industrial protocols: SCADA / OPC UA, Modbus TCP/RTU, MQTT, RS-232/485, BLE & HTTP",
         "Zero-disruption local gateway buffers data safely during internet outages",
@@ -254,7 +254,7 @@
       ],
       code: `// Edge payload from Unit #A-04 (MQTT / TLS)
 {
-  "device_id": "coldroom-pune-02",
+  "device_id": "coldroom-zone-02",
   "temp_c": 4.1,
   "humidity_pct": 63.2,
   "power_kw": 2.84,
@@ -263,14 +263,14 @@
 }`
     },
     api: {
-      title: "2. Resilient API, Cloud & Data Engine",
-      desc: "High-uptime Python, Java, or modern PHP backend services engineered for real-time telemetry ingestion, role-based access, ERP sync, and clean audit history.",
+      title: "2. Resilient API, Cloud & AI Engine",
+      desc: "High-uptime backend services engineered for real-time telemetry ingestion, role-based access, ERP/accounting sync, AI workflows, and clean audit history.",
       bullets: [
         "Time-series logging with automated backups and strict role permissions",
-        "REST/WebSocket APIs bridging Tally, SAP, billing, CRM, or payment gateways",
+        "REST/WebSocket APIs bridging ERP, accounting, CRM, billing, or payment gateways",
         "AI-assisted anomaly detection & predictive maintenance workflows"
       ],
-      code: `// Python / FastAPI ingestion rule
+      code: `// Automated threshold escalation rule
 if reading.temp_c > site.max_temp_c:
     await log_incident(site.id, reading)
     await dispatch_whatsapp_alert(
@@ -280,28 +280,27 @@ if reading.temp_c > site.max_temp_c:
     )`
     },
     apps: {
-      title: "3. Web Dashboards, Mobile Apps (iOS/Android) & Desktop",
-      desc: "Fast, uncluttered software that owners, technicians, and global customers actually enjoy using — across browser, iOS, Android, Windows, and macOS.",
+      title: "3. Standalone or Machine-Connected Web, Desktop & Mobile Apps",
+      desc: "Fast, uncluttered software delivered standalone for business workflows or directly connected to machines — across browser, iOS, Android, Windows, and macOS.",
       bullets: [
-        "Single Flutter codebase delivering crisp iOS & Android companion apps",
-        "Offline-first field service apps for factories, farms, and solar sites",
-        "Responsive executive web portals with multi-site filtering & live status"
+        "Cross-platform Mobile Apps (iOS & Android) with offline sync & push alerts",
+        "Standalone or real-time executive web portals with multi-site filtering",
+        "Practical Windows/macOS desktop software & hardware bridge utilities"
       ],
-      code: `// Cross-platform delivery stack
-Web Portals   -> Semantic HTML/JS, React / Next.js
-Mobile Apps   -> Flutter (iOS + Android + BLE)
-Desktop Tools -> Electron / Python / Java FX
-Preview First -> Working 2-3 screen link in days`
+      code: `// All-in-one delivery tracks
+Track A (Standalone) -> Web · Desktop · Mobile (iOS/Android)
+Track B (+ Machines) -> Apps + IoT · Embedded · SCADA/PLC
+Phase 1 Start        -> Working build first, pay later`
     },
     alerts: {
       title: "4. Instant Alerts, PDF Reports & AMC Support",
       desc: "Owners don't want another spreadsheet — they want morning WhatsApp summaries, instant fault escalation, and audit-ready compliance PDFs.",
       bullets: [
         "Automated daily shift, production & downtime summaries on WhatsApp/Email",
-        "One-click FSSAI, pharma, or ISO-ready PDF compliance exports",
+        "One-click GMP, HACCP, pharma & ISO-ready PDF compliance exports",
         "Backed by optional Annual Maintenance Contracts (AMC) & retainers"
       ],
-      code: `[08:00 AM IST · Daily Plant Digest]
+      code: `[08:00 AM · Daily Plant Digest]
 • Active Units:   14 / 14 online
 • Total Output:   12,480 units (+4.2%)
 • Downtime:       18 min (Line 3 reset)
@@ -598,13 +597,13 @@ Preview First -> Working 2-3 screen link in days`
   const ticker = document.getElementById("hero-ticker");
   if (ticker) {
     const phrases = [
+      "Standalone Web, Desktop & Mobile Apps",
+      "Software Connected With Machines",
       "IoT, Embedded & Machine Automation",
       "SCADA, PLC & Factory Monitoring",
-      "Mobile App (iOS/Android)",
-      "Custom Web & Admin Portals",
-      "AI Workflow & WhatsApp Automation",
-      "Legacy PHP & Java Rescue",
-      "Desktop & Hardware Bridges"
+      "AI & Workflow Automation",
+      "Legacy System Modernization",
+      "College Projects & Consultation"
     ];
     let idx = 0;
     setInterval(() => {

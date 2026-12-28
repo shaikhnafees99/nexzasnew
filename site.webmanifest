@@ -1,16 +1,26 @@
 {
   "name": "Nexzas Intelligence",
   "short_name": "Nexzas",
-  "description": "Senior full-stack Web, Mobile (Flutter), Desktop, IoT & AI Automation engineering — see a free interactive preview before you commit.",
+  "description": "All digital and industrial solutions in one place — Standalone Web, Desktop & Mobile Apps (iOS/Android), or Software connected with Machines (IoT, Embedded, SCADA & PLC). Pay later after Phase 1.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090D16",
-  "theme_color": "#00B8A9",
+  "background_color": "#080c15",
+  "theme_color": "#00b8a9",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

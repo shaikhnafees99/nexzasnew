@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Custom web dashboard, desktop software, and Flutter mobile app showcase">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Custom web dashboard, desktop software, and mobile app showcase">
   <defs>
     <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#080E1A"/>
@@ -45,7 +45,7 @@
     <path d="M144 238 C 190 230, 210 185, 255 190 C 300 195, 325 148, 372 158 C 402 164, 418 142, 434 138 L434 252 L144 252 Z" fill="url(#acc2)" opacity="0.14"/>
   </g>
 
-  <!-- Floating Flutter Mobile App (gentle hover float) -->
+  <!-- Floating Mobile App (gentle hover float) -->
   <g transform="translate(520,118)">
     <animateTransform attributeName="transform" type="translate" values="520 118; 520 106; 520 118" dur="4.6s" repeatCount="indefinite"/>
     <rect width="174" height="284" rx="28" fill="#090F1C" stroke="rgba(45,212,191,0.55)" stroke-width="2"/>
