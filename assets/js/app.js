@@ -6,7 +6,7 @@
 
   const cfg = window.NEXZAS_CONFIG || {
     brandName: "Nexzas Intelligence",
-    email: "hello@nexzasintelligence.com",
+    email: "nexzasintelligence@gmail.com",
     whatsappNumber: "",
     whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to start Phase 1 (Pay Later).",
     formEndpoint: ""
@@ -20,6 +20,15 @@
   document.querySelectorAll("[data-email-link]").forEach((el) => {
     el.href = `mailto:${cfg.email}`;
     if (el.hasAttribute("data-email-text")) el.textContent = cfg.email;
+  });
+
+  document.querySelectorAll("[data-whatsapp-link]").forEach((el) => {
+    if (cfg.whatsappNumber) {
+      const msg = encodeURIComponent(cfg.whatsappDefaultMessage);
+      el.href = `https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${msg}`;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    }
   });
 
   /* 2. Mobile Navigation Drawer (<dialog> + scroll snap) */
@@ -455,6 +464,9 @@
             ? `${cities.length.toLocaleString()} cities ready — type to search`
             : "Type your city name directly";
         }
+        if (cityCombo && document.activeElement === cityInputEl) {
+          cityCombo.render(cityInputEl.value);
+        }
       }
     } catch (_) {
       if (selectedCountry === country && cityHint) {
@@ -472,7 +484,7 @@
     emptyText: "No countries available"
   });
 
-  createSearchableCombo({
+  const cityCombo = createSearchableCombo({
     rootId: "city-combo",
     inputId: "inq-city",
     listId: "city-listbox",
