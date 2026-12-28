@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch(_){}</script>
+  <meta name="color-scheme" content="light">
 
   <title>Modernizing Legacy Software &amp; Spreadsheet Workflows Without Downtime | Nexzas Intelligence</title>
   <meta name="description" content="How growing businesses modernize slow legacy software, ERP systems, and spreadsheet-driven operations by adding APIs, workflow automation, and WhatsApp reporting with zero downtime.">
@@ -21,7 +20,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/css/styles.css">
 
   <script type="application/ld+json">
@@ -51,13 +50,11 @@
   </script>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand" aria-label="Nexzas Intelligence Home">
-        <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo logo-dark">
-        <img src="/assets/images/nexzas-logo-light.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo logo-light">
+        <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo">
       </a>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/services/web-mobile-app-development.html">Web, Desktop &amp; Mobile</a>
@@ -65,9 +62,9 @@
         <a href="/services/ai-workflow-automation.html">AI Automation</a>
         <a href="/insights/" aria-current="page">Insights</a>
       </nav>
-      <div class="header-actions">
+      <div class="header-actions band-dark" style="background:transparent;">
         <a href="/#contact" class="btn btn-primary btn-sm header-cta">Pay After Phase 1</a>
-        <button type="button" id="drawer-open" class="icon-btn menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <button type="button" id="drawer-open" class="menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
     </div>
   </header>
@@ -75,21 +72,20 @@
   <dialog id="nav-drawer" class="drawer" aria-label="Mobile navigation">
     <div class="drawer-scroller"><nav class="drawer-sheet" aria-label="Mobile menu">
       <div class="drawer-head">
-        <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo logo-dark" style="height:30px;">
-        <img src="/assets/images/nexzas-logo-light.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo logo-light" style="height:30px;">
-        <button type="button" id="drawer-close" class="icon-btn" aria-label="Close menu" autofocus>✕</button>
+        <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo" style="height:30px;">
+        <button type="button" id="drawer-close" class="drawer-close" aria-label="Close menu" autofocus>✕</button>
       </div>
       <ul class="drawer-links"><li><a href="/">Home</a></li><li><a href="/services/ai-workflow-automation.html">AI Automation</a></li><li><a href="/insights/">Insights</a></li><li><a href="/#contact">Contact</a></li></ul>
     </nav></div>
   </dialog>
 
   <main id="main-content">
-    <article class="page-hero" style="border-bottom:0;">
+    <article class="page-hero band-white" style="background:var(--white);color:var(--ink);padding-bottom:1.5rem;">
       <div class="container container-narrow prose">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span>Legacy Modernization Guide</span></nav>
-        <span class="eyebrow">Legacy Modernization · Updated Dec 2026</span>
+        <nav class="breadcrumbs" style="color:var(--ink-subtle);" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span>Legacy Modernization Guide</span></nav>
+        <span class="kicker" style="color:var(--teal);">Legacy Modernization · Updated Dec 2026</span>
         <h1>Modernizing Legacy Software &amp; Spreadsheet Workflows Without Downtime</h1>
-        <p class="hero-lead">Throwing away a working ERP, billing portal, or desktop tool to build a brand-new rewrite from scratch often doubles costs and stalls daily operations. Here's the safer phased playbook we use.</p>
+        <p class="hero-lead" style="color:var(--ink-muted);">Throwing away a working ERP, billing portal, or desktop tool to build a brand-new rewrite from scratch often doubles costs and stalls daily operations. Here's the safer phased playbook we use.</p>
 
         <figure class="hero-figure">
           <img src="/assets/images/ai-automation.svg" alt="Phased API and automation pipeline connecting legacy business systems" width="800" height="450">
@@ -108,10 +104,10 @@
           <li><strong>Module-by-Module Cutover:</strong> Replace the highest-pain modules one at a time, testing side by side so risk stays near zero.</li>
         </ul>
 
-        <div class="cta-banner" style="margin-top:2.5rem;">
+        <div class="cta-strip band-dark">
           <h2>Nursing Slow Legacy Software or Manual Spreadsheets?</h2>
           <p>Start with a focused Phase 1 plan — we identify the highest-ROI bottlenecks and map a zero-downtime upgrade path.</p>
-          <a href="/#contact" class="btn btn-amber">Start Phase 1 — Pay Later</a>
+          <a href="/#contact" class="btn btn-primary">Start Phase 1 — Pay Later</a>
         </div>
       </div>
     </article>

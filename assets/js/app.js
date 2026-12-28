@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nexzas Intelligence — Progressive Enhancement & Interactivity
+   Nexzas Intelligence — Clean Progressive Enhancement
    ========================================================================== */
 (() => {
   "use strict";
@@ -12,9 +12,7 @@
     formEndpoint: ""
   };
 
-  /* ------------------------------------------------------------------------
-     1. Footer Year & Config Hydration
-     ------------------------------------------------------------------------ */
+  /* 1. Footer Year & Contact Hydration */
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = String(new Date().getFullYear());
   });
@@ -24,69 +22,7 @@
     if (el.hasAttribute("data-email-text")) el.textContent = cfg.email;
   });
 
-  document.querySelectorAll("[data-whatsapp-link]").forEach((el) => {
-    if (cfg.whatsappNumber) {
-      const msg = encodeURIComponent(el.dataset.waMsg || cfg.whatsappDefaultMessage);
-      el.href = `https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${msg}`;
-      el.target = "_blank";
-      el.rel = "noopener noreferrer";
-    } else {
-      const subject = encodeURIComponent("Phase 1 Inquiry (Pay Later) — Nexzas Intelligence");
-      el.href = `mailto:${cfg.email}?subject=${subject}`;
-    }
-  });
-
-  /* ------------------------------------------------------------------------
-     2. Theme Override Toggle (syncs <meta name="color-scheme">)
-     ------------------------------------------------------------------------ */
-  const metaScheme = document.querySelector('meta[name="color-scheme"]');
-  const getSystemScheme = () =>
-    window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-
-  const getCurrentRenderedScheme = () => {
-    const content = metaScheme?.content || "light dark";
-    if (content === "dark" || content === "light") return content;
-    return getSystemScheme();
-  };
-
-  const applyStoredScheme = () => {
-    if (!metaScheme) return;
-    let stored = null;
-    try {
-      stored = localStorage.getItem("color-scheme");
-    } catch (_) {
-      stored = null;
-    }
-    metaScheme.content = stored === "dark" || stored === "light" ? stored : "light dark";
-  };
-
-  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (!metaScheme) return;
-      const target = getCurrentRenderedScheme() === "dark" ? "light" : "dark";
-      const system = getSystemScheme();
-      try {
-        if (target === system) {
-          localStorage.removeItem("color-scheme");
-          metaScheme.content = "light dark";
-        } else {
-          localStorage.setItem("color-scheme", target);
-          metaScheme.content = target;
-        }
-      } catch (_) {
-        metaScheme.content = target;
-      }
-      btn.setAttribute("aria-label", `Switch to ${target === "dark" ? "light" : "dark"} theme`);
-    });
-  });
-
-  window.addEventListener("storage", (e) => {
-    if (e.key === "color-scheme") applyStoredScheme();
-  });
-
-  /* ------------------------------------------------------------------------
-     3. Mobile Navigation Drawer (<dialog> + scroll snap)
-     ------------------------------------------------------------------------ */
+  /* 2. Mobile Navigation Drawer (<dialog> + scroll snap) */
   const drawer = document.getElementById("nav-drawer");
   const openBtn = document.getElementById("drawer-open");
   const closeBtn = document.getElementById("drawer-close");
@@ -111,17 +47,16 @@
     if (!CSS.supports("animation-timeline: scroll()")) {
       scroller.addEventListener("scroll", () => {
         const w = sheet.offsetWidth || 1;
-        const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / w));
-        drawer.style.setProperty("--drawer-backdrop", String(ratio));
+        drawer.style.setProperty("--drawer-backdrop", String(Math.max(0, Math.min(1, 1 - scroller.scrollLeft / w))));
       });
     }
 
-    const visibleThreshold = Math.max(0.01, 1 / Math.max(window.innerWidth, 320));
-    const io = new IntersectionObserver(
+    const threshold = Math.max(0.01, 1 / Math.max(window.innerWidth, 320));
+    new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1);
         if (!entry) return;
-        if (drawer.open && entry.intersectionRatio < visibleThreshold) {
+        if (drawer.open && entry.intersectionRatio < threshold) {
           drawer.close();
           openBtn.setAttribute("aria-expanded", "false");
         }
@@ -129,32 +64,19 @@
           openBtn.setAttribute("aria-expanded", "true");
         }
       },
-      { root: drawer, threshold: [visibleThreshold, 1] }
-    );
-    io.observe(sheet);
+      { root: drawer, threshold: [threshold, 1] }
+    ).observe(sheet);
 
     openBtn.addEventListener("click", openDrawer);
     closeBtn?.addEventListener("click", closeDrawer);
-
-    drawer.addEventListener("click", (e) => {
-      if (!sheet.contains(e.target)) closeDrawer();
-    });
-
+    drawer.addEventListener("click", (e) => { if (!sheet.contains(e.target)) closeDrawer(); });
     drawer.addEventListener("cancel", (e) => {
-      if (e.cancelable) {
-        e.preventDefault();
-        closeDrawer();
-      }
+      if (e.cancelable) { e.preventDefault(); closeDrawer(); }
     });
-
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeDrawer);
-    });
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeDrawer));
   }
 
-  /* ------------------------------------------------------------------------
-     4. Copy Email Helper
-     ------------------------------------------------------------------------ */
+  /* 3. Copy Email Helper */
   document.querySelectorAll("[data-copy-email]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const orig = btn.textContent;
@@ -164,182 +86,221 @@
       } catch (_) {
         btn.textContent = cfg.email;
       }
-      setTimeout(() => {
-        btn.textContent = orig;
-      }, 1800);
+      setTimeout(() => { btn.textContent = orig; }, 1800);
     });
   });
 
-  /* ------------------------------------------------------------------------
-     5. Live Simulated Telemetry Demo Card (Hero)
-     ------------------------------------------------------------------------ */
-  const telemetryTemp = document.getElementById("sim-temp");
-  const telemetryTempStatus = document.getElementById("sim-temp-status");
-  const telemetryUptime = document.getElementById("sim-uptime");
-  const telemetryBars = document.getElementById("sim-bars");
-  const alertBtn = document.getElementById("sim-alert-btn");
-  const alertText = document.getElementById("sim-alert-text");
+  /* 4. Hero Multi-Device Showcase Switcher (Business App <-> SCADA / PLC) */
+  const heroTabs = document.querySelectorAll(".showcase-tab[data-view]");
+  const chromeTitle = document.getElementById("device-title");
+  const chromeStatus = document.getElementById("device-status");
+  const kpiWrap = document.getElementById("device-kpis");
+  const tableWrap = document.getElementById("device-table-body");
+  const tableHeads = document.getElementById("device-table-head");
+  const stripText = document.getElementById("device-strip-text");
+  const simBtn = document.getElementById("device-sim-btn");
 
-  if (telemetryBars && telemetryTemp && telemetryUptime) {
-    let vals = [34, 58, 44, 71, 52, 66, 39, 62, 74, 48, 63, 51];
-    let alertActive = false;
-
-    const renderBars = () => {
-      telemetryBars.innerHTML = "";
-      vals.forEach((v) => {
-        const bar = document.createElement("span");
-        bar.style.height = `${Math.min(100, Math.max(18, v))}%`;
-        if (v >= 78) bar.classList.add("spike");
-        telemetryBars.appendChild(bar);
-      });
-    };
-    renderBars();
-
-    const tick = () => {
-      if (document.hidden) return;
-      const next = alertActive
-        ? Math.floor(82 + Math.random() * 16)
-        : Math.floor(32 + Math.random() * 44);
-      vals = [...vals.slice(1), next];
-      renderBars();
-
-      if (alertActive) {
-        telemetryTemp.textContent = `${(7.4 + Math.random() * 1.1).toFixed(1)} °C`;
-        telemetryTempStatus.textContent = "▲ Threshold exceeded (> 6.0 °C)";
-        telemetryTempStatus.classList.add("warn");
-      } else {
-        telemetryTemp.textContent = `${(3.8 + Math.random() * 0.6).toFixed(1)} °C`;
-        telemetryTempStatus.textContent = "● Safe cold-chain range (2–6 °C)";
-        telemetryTempStatus.classList.remove("warn");
-      }
-      telemetryUptime.textContent = `${(99.2 + Math.random() * 0.6).toFixed(1)}%`;
-    };
-
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(tick, 2200);
-    }
-
-    alertBtn?.addEventListener("click", () => {
-      alertActive = !alertActive;
-      const cardEl = alertBtn.closest(".telemetry-card");
-      cardEl?.classList.toggle("is-alerting", alertActive);
-      if (alertActive) {
-        alertBtn.textContent = "Reset Normal";
-        alertText.innerHTML = "<strong>WhatsApp Alert Sent:</strong> Cold Room #2 hit 8.1 °C — owner & supervisor notified in 1.4s.";
-      } else {
-        alertBtn.textContent = "Simulate Alert";
-        alertText.innerHTML = "<strong>Live Demo:</strong> Click to trigger a threshold alert + automated WhatsApp dispatch preview.";
-      }
-      tick();
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Interactive Architecture Pipeline Switcher
-     ------------------------------------------------------------------------ */
-  const archTabs = document.querySelectorAll(".arch-tab[data-stage]");
-  const archTitle = document.getElementById("arch-panel-title");
-  const archDesc = document.getElementById("arch-panel-desc");
-  const archBullets = document.getElementById("arch-panel-bullets");
-  const archCode = document.getElementById("arch-panel-code");
-
-  const ARCH_DATA = {
-    edge: {
-      title: "1. Hardware, SCADA, PLCs & Legacy Sources",
-      desc: "Connect existing SCADA systems, PLCs (Siemens, Rockwell/Allen-Bradley, Schneider Electric, Mitsubishi, ABB, Omron, Delta, Beckhoff, Keyence, Phoenix Contact), HMIs, sensors, or ERP/spreadsheet exports without replacing your hardware.",
-      bullets: [
-        "Industrial protocols: SCADA / OPC UA, Modbus TCP/RTU, MQTT, RS-232/485, BLE & HTTP",
-        "Zero-disruption local gateway buffers data safely during internet outages",
-        "Works for new OEM smart machines and retrofit factory floors"
+  const HERO_VIEWS = {
+    scada: {
+      title: "nexzas-ops / plant-scada-view",
+      status: "● OPC UA · CONNECTED",
+      kpis: [
+        { label: "Cold Room #2", val: "4.1 °C", sub: "Within range", warn: false },
+        { label: "Line 03 OEE", val: "94.2%", sub: "+3.1% vs shift", warn: false },
+        { label: "Active Units", val: "14 / 14", sub: "0 faults", warn: false }
       ],
-      code: `// Edge payload from Unit #A-04 (MQTT / TLS)
-{
-  "device_id": "coldroom-zone-02",
-  "temp_c": 4.1,
-  "humidity_pct": 63.2,
-  "power_kw": 2.84,
-  "door_open": false,
-  "ts": "2026-12-28T07:55:12Z"
-}`
+      heads: ["Station", "Protocol", "Status"],
+      rows: [
+        ["Line 01 — Packaging", "Siemens / OPC UA", "Running", false],
+        ["Cold Room #2", "Modbus TCP", "2–6 °C OK", false],
+        ["Utility Compressor", "Delta / RS-485", "Service Due", true]
+      ],
+      strip: "Threshold alerts dispatch instantly to Web, Mobile (iOS/Android) & WhatsApp.",
+      simLabel: "Test Alert"
     },
-    api: {
-      title: "2. Resilient API, Cloud & AI Engine",
-      desc: "High-uptime backend services engineered for real-time telemetry ingestion, role-based access, ERP/accounting sync, AI workflows, and clean audit history.",
-      bullets: [
-        "Time-series logging with automated backups and strict role permissions",
-        "REST/WebSocket APIs bridging ERP, accounting, CRM, billing, or payment gateways",
-        "AI-assisted anomaly detection & predictive maintenance workflows"
+    business: {
+      title: "nexzas-portal / operations-suite",
+      status: "● SYNCED · LIVE",
+      kpis: [
+        { label: "Open Orders", val: "128", sub: "19 due today", warn: false },
+        { label: "On-Time Rate", val: "97.8%", sub: "Last 30 days", warn: false },
+        { label: "Pending Approvals", val: "6", sub: "Needs review", warn: true }
       ],
-      code: `// Automated threshold escalation rule
-if reading.temp_c > site.max_temp_c:
-    await log_incident(site.id, reading)
-    await dispatch_whatsapp_alert(
-        to=site.escalation_list,
-        template="temp_breach_v2",
-        params=[site.name, f"{reading.temp_c}°C"]
-    )`
-    },
-    apps: {
-      title: "3. Standalone or Machine-Connected Web, Desktop & Mobile Apps",
-      desc: "Fast, uncluttered software delivered standalone for business workflows or directly connected to machines — across browser, iOS, Android, Windows, and macOS.",
-      bullets: [
-        "Cross-platform Mobile Apps (iOS & Android) with offline sync & push alerts",
-        "Standalone or real-time executive web portals with multi-site filtering",
-        "Practical Windows/macOS desktop software & hardware bridge utilities"
+      heads: ["Module", "Channel", "Status"],
+      rows: [
+        ["Dealer Ordering Portal", "Web + Mobile", "Active", false],
+        ["Field Dispatch App", "iOS / Android", "Synced", false],
+        ["Daily Summary Report", "Auto PDF", "Scheduled", false]
       ],
-      code: `// All-in-one delivery tracks
-Track A (Standalone) -> Web · Desktop · Mobile (iOS/Android)
-Track B (+ Machines) -> Apps + IoT · Embedded · SCADA/PLC
-Phase 1 Start        -> Working build first, pay later`
-    },
-    alerts: {
-      title: "4. Instant Alerts, PDF Reports & AMC Support",
-      desc: "Owners don't want another spreadsheet — they want morning WhatsApp summaries, instant fault escalation, and audit-ready compliance PDFs.",
-      bullets: [
-        "Automated daily shift, production & downtime summaries on WhatsApp/Email",
-        "One-click GMP, HACCP, pharma & ISO-ready PDF compliance exports",
-        "Backed by optional Annual Maintenance Contracts (AMC) & retainers"
-      ],
-      code: `[08:00 AM · Daily Plant Digest]
-• Active Units:   14 / 14 online
-• Total Output:   12,480 units (+4.2%)
-• Downtime:       18 min (Line 3 reset)
-• Alerts Sent:    1 resolved in 6 min
-→ Full PDF Report attached`
+      strip: "Standalone software delivered across Web, Desktop & Mobile (iOS/Android).",
+      simLabel: "Preview Digest"
     }
   };
 
-  if (archTabs.length && archTitle && archDesc && archBullets && archCode) {
-    const stageOrder = ["edge", "api", "apps", "alerts"];
-    const flowFill = document.getElementById("arch-flow-fill");
-    const archPanel = document.getElementById("arch-panel");
+  let activeView = "scada";
+  let alertOn = false;
 
-    archTabs.forEach((tab) => {
+  const renderHeroDevice = (viewKey) => {
+    const v = HERO_VIEWS[viewKey];
+    if (!v || !kpiWrap || !tableWrap || !tableHeads) return;
+    activeView = viewKey;
+    alertOn = false;
+
+    chromeTitle.textContent = v.title;
+    chromeStatus.textContent = v.status;
+    kpiWrap.innerHTML = v.kpis
+      .map(
+        (k) => `<div class="ui-kpi${k.warn ? " warn" : ""}"><small>${k.label}</small><strong>${k.val}</strong><span>${k.sub}</span></div>`
+      )
+      .join("");
+    tableHeads.innerHTML = v.heads.map((h) => `<th>${h}</th>`).join("");
+    tableWrap.innerHTML = v.rows
+      .map(
+        ([a, b, c, w]) =>
+          `<tr><td>${a}</td><td>${b}</td><td><span class="status-dot${w ? " amber" : ""}">${c}</span></td></tr>`
+      )
+      .join("");
+    stripText.textContent = v.strip;
+    simBtn.textContent = v.simLabel;
+  };
+
+  if (heroTabs.length) {
+    heroTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        const key = tab.dataset.stage;
-        const data = ARCH_DATA[key];
+        heroTabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+        renderHeroDevice(tab.dataset.view);
+      });
+    });
+
+    simBtn?.addEventListener("click", () => {
+      alertOn = !alertOn;
+      if (activeView === "scada") {
+        if (alertOn) {
+          stripText.textContent = "WhatsApp Alert Dispatched: Cold Room #2 hit 8.2 °C — supervisor notified.";
+          simBtn.textContent = "Reset";
+          const first = kpiWrap.querySelector(".ui-kpi");
+          if (first) {
+            first.classList.add("warn");
+            first.querySelector("strong").textContent = "8.2 °C";
+            first.querySelector("span").textContent = "Threshold breached";
+          }
+        } else {
+          renderHeroDevice("scada");
+        }
+      } else {
+        if (alertOn) {
+          stripText.textContent = "08:00 AM Digest Ready: 128 orders · 19 dispatches · 6 approvals attached as PDF.";
+          simBtn.textContent = "Reset";
+        } else {
+          renderHeroDevice("business");
+        }
+      }
+    });
+  }
+
+  /* 5. Samsara-Style [+] Split-Pane Capability Explorer */
+  const expTriggers = document.querySelectorAll(".explorer-trigger[data-exp]");
+  const expStage = document.getElementById("explorer-stage");
+  const stageImg = document.getElementById("stage-img");
+  const stageKicker = document.getElementById("stage-kicker");
+  const stageTitle = document.getElementById("stage-title");
+  const stageDesc = document.getElementById("stage-desc");
+  const stageSpecs = document.getElementById("stage-specs");
+
+  const EXP_DATA = {
+    apps: {
+      img: "/assets/images/web-mobile-apps.svg",
+      alt: "Standalone Web, Desktop, and Mobile App showcase",
+      kicker: "Track A · Standalone Software",
+      title: "Web, Desktop & Mobile Apps (iOS/Android)",
+      desc: "Clean, scalable business software delivered without hardware dependencies — ready to grow from Phase 1 into enterprise production.",
+      specs: [
+        "Customer & admin web portals built for speed and search visibility",
+        "Cross-platform Mobile Apps (iOS & Android) with offline sync",
+        "Windows & macOS desktop tools for operations & local databases"
+      ]
+    },
+    iot: {
+      img: "/assets/images/iot-machines.svg",
+      alt: "IoT, Embedded, and Machine Automation architecture",
+      kicker: "Track B · Software + Machines",
+      title: "IoT, Embedded & Machine Automation",
+      desc: "Connect OEM equipment, sensors, and embedded controllers directly to live cloud dashboards, companion apps, and automated control logic.",
+      specs: [
+        "Embedded controller interfacing with safe local buffering",
+        "White-label OEM machine companion apps for iOS, Android & Web",
+        "Real-time fault alerts and GMP / HACCP / pharma PDF audit reports"
+      ]
+    },
+    scada: {
+      img: "/assets/images/iot-machines.svg",
+      alt: "Web SCADA and PLC monitoring dashboard flow",
+      kicker: "Track B · Industrial Control",
+      title: "Web SCADA & PLC Integration",
+      desc: "Modern operator dashboards, alarm management, and shift logging across 10 major PLC and industrial automation ecosystems.",
+      specs: [
+        "Siemens, Rockwell (Allen-Bradley), Schneider, Mitsubishi, ABB & more",
+        "OPC UA, Modbus TCP/RTU, MQTT (TLS), RS-232/485 & BLE",
+        "Browser & mobile visibility without replacing existing plant hardware"
+      ]
+    },
+    ai: {
+      img: "/assets/images/ai-automation.svg",
+      alt: "AI workflow automation and legacy modernization pipeline",
+      kicker: "Automation & Upgrade",
+      title: "AI Automation & Legacy Modernization",
+      desc: "Eliminate manual spreadsheets, connect ERP/accounting systems, and upgrade aging software module by module with zero downtime.",
+      specs: [
+        "Instant automated shift digests & compliance reports on WhatsApp/Email",
+        "Document extraction, anomaly alerts & AI-assisted workflows",
+        "Zero-downtime API bridges, security hardening & AMC support"
+      ]
+    },
+    students: {
+      img: "/assets/images/web-mobile-apps.svg",
+      alt: "Custom and ready college software and IoT projects",
+      kicker: "Students & Academia",
+      title: "Custom & Ready College Projects + Consultation",
+      desc: "Practical final-year and capstone projects across Standalone Software or IoT/Embedded/SCADA/PLC — delivered with real mentoring.",
+      specs: [
+        "Customized or ready-to-run Web, Desktop, Mobile & IoT projects",
+        "1-on-1 architecture consultation, code walkthroughs & debugging",
+        "Deployment help, documentation guidance & viva/demo preparation"
+      ]
+    }
+  };
+
+  if (expTriggers.length && expStage && stageImg && stageTitle && stageDesc && stageSpecs) {
+    expTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.exp;
+        const data = EXP_DATA[key];
         if (!data) return;
 
-        const idx = Math.max(0, stageOrder.indexOf(key));
-        if (flowFill) flowFill.style.transform = `translateX(${idx * 100}%)`;
+        expTriggers.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute("aria-expanded", String(isActive));
+          const plus = b.querySelector(".explorer-plus");
+          if (plus) plus.textContent = isActive ? "−" : "+";
+          const panel = document.getElementById(b.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !isActive;
+        });
 
-        archTabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
-        if (archPanel) {
-          archPanel.classList.remove("is-switching");
-          void archPanel.offsetWidth;
-          archPanel.classList.add("is-switching");
-        }
-        archTitle.textContent = data.title;
-        archDesc.textContent = data.desc;
-        archBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
-        archCode.textContent = data.code;
+        expStage.classList.add("is-swapping");
+        setTimeout(() => {
+          stageImg.src = data.img;
+          stageImg.alt = data.alt;
+          stageKicker.textContent = data.kicker;
+          stageTitle.textContent = data.title;
+          stageDesc.textContent = data.desc;
+          stageSpecs.innerHTML = data.specs.map((s) => `<li>${s}</li>`).join("");
+          expStage.classList.remove("is-swapping");
+        }, 160);
       });
     });
   }
 
-  /* ------------------------------------------------------------------------
-     7. Accessible Form Validation (:user-invalid + ARIA live sync) & Submit
-     ------------------------------------------------------------------------ */
+  /* 6. Accessible Form Validation (:user-invalid + ARIA live sync) & Submit */
   const form = document.getElementById("inquiry-form");
   if (form) {
     const announcer = document.createElement("div");
@@ -381,9 +342,7 @@ Phase 1 Start        -> Working build first, pay later`
       clearTimeout(announceTimer);
       announcer.textContent = "";
       announcedField = el;
-      announceTimer = setTimeout(() => {
-        announcer.textContent = label + spokenText(error);
-      }, 450);
+      announceTimer = setTimeout(() => { announcer.textContent = label + spokenText(error); }, 450);
     };
 
     const syncAria = (el, announce = false) => {
@@ -420,18 +379,14 @@ Phase 1 Start        -> Working build first, pay later`
         input.classList.toggle("user-valid-fallback", isValid);
         syncAria(input, !isValid);
       };
-      form.addEventListener(
-        "blur",
-        (e) => {
-          const el = e.target;
-          if (!el.checkValidity) return;
-          const st = dirtyState.get(el) || { interacted: false, blurred: false };
-          st.blurred = true;
-          dirtyState.set(el, st);
-          if (st.interacted) updateFallback(el);
-        },
-        true
-      );
+      form.addEventListener("blur", (e) => {
+        const el = e.target;
+        if (!el.checkValidity) return;
+        const st = dirtyState.get(el) || { interacted: false, blurred: false };
+        st.blurred = true;
+        dirtyState.set(el, st);
+        if (st.interacted) updateFallback(el);
+      }, true);
       form.addEventListener("input", (e) => {
         const el = e.target;
         if (!el.checkValidity) return;
@@ -440,28 +395,15 @@ Phase 1 Start        -> Working build first, pay later`
         dirtyState.set(el, st);
         if (st.blurred) updateFallback(el);
       });
-      form.addEventListener(
-        "invalid",
-        (e) => {
-          dirtyState.set(e.target, { interacted: true, blurred: true });
-          updateFallback(e.target);
-        },
-        true
-      );
+      form.addEventListener("invalid", (e) => {
+        dirtyState.set(e.target, { interacted: true, blurred: true });
+        updateFallback(e.target);
+      }, true);
     } else {
       form.addEventListener("blur", (e) => syncAria(e.target, true), true);
-      form.addEventListener("input", (e) => {
-        if (e.target.hasAttribute("aria-invalid")) syncAria(e.target);
-      });
+      form.addEventListener("input", (e) => { if (e.target.hasAttribute("aria-invalid")) syncAria(e.target); });
       form.addEventListener("change", (e) => syncAria(e.target, true), true);
-      form.addEventListener(
-        "invalid",
-        (e) => {
-          announced.add(e.target);
-          syncAria(e.target);
-        },
-        true
-      );
+      form.addEventListener("invalid", (e) => { announced.add(e.target); syncAria(e.target); }, true);
     }
 
     const resultBox = document.getElementById("form-result");
@@ -469,25 +411,22 @@ Phase 1 Start        -> Working build first, pay later`
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
 
       const fd = new FormData(form);
       const name = String(fd.get("name") || "").trim();
       const email = String(fd.get("email") || "").trim();
-      const region = String(fd.get("region") || "Global");
+      const region = String(fd.get("region") || "International");
       const service = String(fd.get("service") || "General Project");
       const message = String(fd.get("message") || "").trim();
 
       const summary = [
-        `New Project Inquiry — Nexzas Intelligence`,
+        "New Phase 1 Inquiry — Nexzas Intelligence",
         `Name: ${name}`,
         `Email: ${email}`,
         `Region: ${region}`,
-        `Service: ${service}`,
-        `Details: ${message}`
+        `Track: ${service}`,
+        `Summary: ${message}`
       ].join("\n");
 
       if (cfg.formEndpoint) {
@@ -502,22 +441,13 @@ Phase 1 Start        -> Working build first, pay later`
           if (!res.ok) throw new Error("Network error");
           if (resultBox) {
             resultBox.hidden = false;
-            resultBox.innerHTML = `
-              <h4>Inquiry received — thank you, ${name.replace(/</g, "&lt;")}.</h4>
-              <p style="margin:0;">We'll reply to <strong>${email.replace(/</g, "&lt;")}</strong> within 1 business day to schedule your 10-minute scope call.</p>
-            `;
+            resultBox.innerHTML = `<h4>Inquiry received — thank you, ${name.replace(/</g, "&lt;")}.</h4><p>We'll reply to <strong>${email.replace(/</g, "&lt;")}</strong> within 1 business day to schedule your 10-minute scope call.</p>`;
           }
           form.reset();
         } catch (_) {
           if (resultBox) {
             resultBox.hidden = false;
-            resultBox.innerHTML = `
-              <h4>Quick handoff ready</h4>
-              <p>Could not submit automatically right now — send your pre-filled brief directly below:</p>
-              <div class="btn-group">
-                <a class="btn btn-primary btn-sm" href="mailto:${cfg.email}?subject=${encodeURIComponent(`Project Inquiry: ${service} (${name})`)}&body=${encodeURIComponent(summary)}">Send via Email</a>
-              </div>
-            `;
+            resultBox.innerHTML = `<h4>Quick handoff ready</h4><p>Send your brief directly via email below:</p><a class="btn btn-primary btn-sm" href="mailto:${cfg.email}?subject=${encodeURIComponent(`Phase 1 Inquiry: ${service}`)}&body=${encodeURIComponent(summary)}">Send via Email App</a>`;
           }
         } finally {
           submitBtn.disabled = false;
@@ -526,32 +456,20 @@ Phase 1 Start        -> Working build first, pay later`
         return;
       }
 
-      const mailtoHref = `mailto:${cfg.email}?subject=${encodeURIComponent(
-        `Project Inquiry: ${service} — ${name}`
-      )}&body=${encodeURIComponent(summary)}`;
-
+      const mailtoHref = `mailto:${cfg.email}?subject=${encodeURIComponent(`Phase 1 Inquiry: ${service} — ${name}`)}&body=${encodeURIComponent(summary)}`;
       const waBtn = cfg.whatsappNumber
-        ? `<a class="btn btn-amber btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Send via WhatsApp</a>`
+        ? `<a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Send via WhatsApp</a>`
         : "";
 
       if (resultBox) {
         resultBox.hidden = false;
-        resultBox.innerHTML = `
-          <h4>Your brief is ready, ${name.replace(/</g, "&lt;")}.</h4>
-          <p style="margin-bottom:0.85rem;">Choose how you'd like to send it — we respond within 1 business day with slots for your 10-minute scope call:</p>
-          <div class="btn-group">
-            <a class="btn btn-primary btn-sm" href="${mailtoHref}">Send via Email App</a>
-            ${waBtn}
-          </div>
-        `;
+        resultBox.innerHTML = `<h4>Your brief is ready, ${name.replace(/</g, "&lt;")}.</h4><p>Send it below — we respond within 1 business day with times for your 10-minute scope call.</p><div class="btn-group"><a class="btn btn-primary btn-sm" href="${mailtoHref}">Send via Email App</a>${waBtn}</div>`;
         resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });
   }
 
-  /* ------------------------------------------------------------------------
-     9. Fallback Scroll Reveal Observer (when CSS animation-timeline absent)
-     ------------------------------------------------------------------------ */
+  /* 7. Fallback Scroll Reveal Observer */
   if (
     !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") &&
     window.matchMedia("(prefers-reduced-motion: no-preference)").matches
@@ -559,196 +477,18 @@ Phase 1 Start        -> Working build first, pay later`
     const reveals = document.querySelectorAll(".reveal");
     if (reveals.length && "IntersectionObserver" in window) {
       document.documentElement.classList.add("js-reveal-ready");
-      const observer = new IntersectionObserver(
+      const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
+              io.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
-      reveals.forEach((el) => observer.observe(el));
+      reveals.forEach((el) => io.observe(el));
     }
-  }
-
-  /* ------------------------------------------------------------------------
-     10. Motion Pause / Play Control (WCAG 2.2.2) + Ambient Constellation Canvas
-     ------------------------------------------------------------------------ */
-  let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const motionBtns = document.querySelectorAll("[data-motion-toggle]");
-  const syncMotionUI = () => {
-    document.documentElement.classList.toggle("motion-paused", motionPaused);
-    motionBtns.forEach((btn) => {
-      btn.setAttribute("aria-label", motionPaused ? "Play animations" : "Pause animations");
-    });
-  };
-  syncMotionUI();
-  motionBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      motionPaused = !motionPaused;
-      syncMotionUI();
-    });
-  });
-
-  // Hero rotating capability ticker
-  const ticker = document.getElementById("hero-ticker");
-  if (ticker) {
-    const phrases = [
-      "Standalone Web, Desktop & Mobile Apps",
-      "Software Connected With Machines",
-      "IoT, Embedded & Machine Automation",
-      "SCADA, PLC & Factory Monitoring",
-      "AI & Workflow Automation",
-      "Legacy System Modernization",
-      "College Projects & Consultation"
-    ];
-    let idx = 0;
-    setInterval(() => {
-      if (motionPaused || document.hidden) return;
-      ticker.classList.add("is-swapping");
-      setTimeout(() => {
-        idx = (idx + 1) % phrases.length;
-        ticker.textContent = phrases[idx];
-        ticker.classList.remove("is-swapping");
-      }, 280);
-    }, 2800);
-  }
-
-  // Interactive Magnetic Card Spotlight Glow (compositor-friendly CSS vars)
-  if (window.matchMedia("(pointer: fine)").matches) {
-    document.querySelectorAll(".card, .stat-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        if (motionPaused) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
-        card.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
-      });
-    });
-  }
-
-  // Subtle 3D Tilt on Hero Telemetry Card
-  const heroTelemetry = document.querySelector(".telemetry-card");
-  if (heroTelemetry && window.matchMedia("(pointer: fine)").matches) {
-    heroTelemetry.addEventListener("pointermove", (e) => {
-      if (motionPaused) return;
-      const r = heroTelemetry.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      heroTelemetry.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
-    });
-    heroTelemetry.addEventListener("pointerleave", () => {
-      heroTelemetry.style.transform = "";
-    });
-  }
-
-  // Lightweight Hero Constellation Particle Canvas (auto-pauses offscreen)
-  const canvas = document.getElementById("hero-canvas");
-  const heroSection = document.getElementById("hero-section");
-  if (canvas && heroSection) {
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let nodes = [];
-    let pointer = { x: -9999, y: -9999 };
-    let inView = true;
-
-    const createNodes = () => {
-      const count = Math.min(52, Math.max(24, Math.floor((width * height) / 24000)));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: 1.5 + Math.random() * 2.1,
-        amber: Math.random() < 0.18
-      }));
-    };
-
-    const resize = () => {
-      const rect = heroSection.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      createNodes();
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    heroSection.addEventListener("pointermove", (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-    });
-    heroSection.addEventListener("pointerleave", () => {
-      pointer.x = -9999;
-      pointer.y = -9999;
-    });
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(
-        (entries) => { inView = entries[0]?.isIntersecting ?? true; },
-        { threshold: 0.01 }
-      ).observe(heroSection);
-    }
-
-    const draw = () => {
-      if (inView && !document.hidden) {
-        const isLight =
-          document.querySelector('meta[name="color-scheme"]')?.content === "light" ||
-          (document.querySelector('meta[name="color-scheme"]')?.content === "light dark" &&
-            window.matchMedia("(prefers-color-scheme: light)").matches);
-
-        ctx.clearRect(0, 0, width, height);
-        const maxDist = 148;
-
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          if (!motionPaused) {
-            n.x += n.vx;
-            n.y += n.vy;
-            if (n.x < 0 || n.x > width) n.vx *= -1;
-            if (n.y < 0 || n.y > height) n.vy *= -1;
-
-            const dxp = pointer.x - n.x;
-            const dyp = pointer.y - n.y;
-            const dp = Math.hypot(dxp, dyp);
-            if (dp < 150 && dp > 1) {
-              n.x -= (dxp / dp) * 0.45;
-              n.y -= (dyp / dp) * 0.45;
-            }
-          }
-
-          for (let j = i + 1; j < nodes.length; j++) {
-            const m = nodes[j];
-            const dist = Math.hypot(n.x - m.x, n.y - m.y);
-            if (dist < maxDist) {
-              const alpha = (1 - dist / maxDist) * (isLight ? 0.22 : 0.28);
-              ctx.strokeStyle = `rgba(0, 184, 169, ${alpha.toFixed(3)})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(m.x, m.y);
-              ctx.stroke();
-            }
-          }
-
-          ctx.fillStyle = n.amber
-            ? (isLight ? "rgba(217, 119, 6, 0.72)" : "rgba(251, 191, 36, 0.85)")
-            : (isLight ? "rgba(13, 148, 136, 0.65)" : "rgba(45, 212, 191, 0.78)");
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      requestAnimationFrame(draw);
-    };
-    requestAnimationFrame(draw);
   }
 })();
