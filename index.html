@@ -638,12 +638,9 @@
 
             <div class="form-row-2">
               <div class="field">
-                <label for="inq-region">Region</label>
-                <select id="inq-region" name="region" required data-error="err-region">
-                  <option value="International (Worldwide)">International (Worldwide)</option>
-                  <option value="India">India</option>
-                </select>
-                <div id="err-region" class="error-msg"><span role="img" aria-label="Error">!</span> Select your region.</div>
+                <label for="inq-location">Country &amp; City</label>
+                <input id="inq-location" name="location" type="text" required minlength="2" autocomplete="address-level2" data-error="err-location" placeholder="e.g., United States, New York">
+                <div id="err-location" class="error-msg"><span role="img" aria-label="Error">!</span> Please enter your country and city.</div>
               </div>
               <div class="field">
                 <label for="inq-service">What do you need?</label>

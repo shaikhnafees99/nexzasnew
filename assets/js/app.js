@@ -416,7 +416,7 @@
       const fd = new FormData(form);
       const name = String(fd.get("name") || "").trim();
       const email = String(fd.get("email") || "").trim();
-      const region = String(fd.get("region") || "International");
+      const location = String(fd.get("location") || "Not specified").trim();
       const service = String(fd.get("service") || "General Project");
       const message = String(fd.get("message") || "").trim();
 
@@ -424,7 +424,7 @@
         "New Phase 1 Inquiry — Nexzas Intelligence",
         `Name: ${name}`,
         `Email: ${email}`,
-        `Region: ${region}`,
+        `Country & City: ${location}`,
         `Track: ${service}`,
         `Summary: ${message}`
       ].join("\n");
