@@ -441,7 +441,7 @@
       currentCities = cityCache.get(country);
       if (cityHint) {
         cityHint.textContent = currentCities.length
-          ? `${currentCities.length.toLocaleString()} cities ready — type to search`
+          ? `${currentCities.length.toLocaleString()} cities ready — search or type yours if not listed`
           : "Type your city name directly";
       }
       return;
@@ -461,7 +461,7 @@
         currentCities = cities;
         if (cityHint) {
           cityHint.textContent = cities.length
-            ? `${cities.length.toLocaleString()} cities ready — type to search`
+            ? `${cities.length.toLocaleString()} cities ready — search or type yours if not listed`
             : "Type your city name directly";
         }
         if (cityCombo && document.activeElement === cityInputEl) {
