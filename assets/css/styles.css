@@ -767,6 +767,7 @@ section {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--dark-subtle);
+  background: transparent;
   padding: 0.45rem 0.5rem;
   border-bottom: 1px solid var(--border-dark);
 }
@@ -1448,6 +1449,7 @@ section {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
+    align-items: end;
   }
 }
 
