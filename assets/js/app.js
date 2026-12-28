@@ -300,6 +300,75 @@
     });
   }
 
+  /* 5b. Global Country -> All Existing Cities Dynamic Loader */
+  const countrySelect = document.getElementById("inq-country");
+  const cityInput = document.getElementById("inq-city");
+  const cityList = document.getElementById("city-options");
+  const cityHint = document.getElementById("city-hint");
+  const cityCache = new Map();
+
+  if (countrySelect && Array.isArray(window.NEXZAS_COUNTRIES)) {
+    const frag = document.createDocumentFragment();
+    window.NEXZAS_COUNTRIES.forEach((country) => {
+      const opt = document.createElement("option");
+      opt.value = country;
+      opt.textContent = country;
+      frag.appendChild(opt);
+    });
+    countrySelect.appendChild(frag);
+
+    countrySelect.addEventListener("change", async () => {
+      const country = countrySelect.value;
+      if (cityList) cityList.innerHTML = "";
+      if (!country) {
+        if (cityHint) cityHint.textContent = "Select a country to load all cities";
+        return;
+      }
+
+      if (cityCache.has(country)) {
+        const cached = cityCache.get(country);
+        populateCities(cached);
+        return;
+      }
+
+      if (cityHint) cityHint.textContent = `Loading cities for ${country}…`;
+      try {
+        const res = await fetch("https://countriesnow.space/api/v0.1/countries/cities", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ country })
+        });
+        if (!res.ok) throw new Error("API error");
+        const json = await res.json();
+        const cities = Array.isArray(json.data) ? json.data.sort((a, b) => a.localeCompare(b)) : [];
+        cityCache.set(country, cities);
+        if (countrySelect.value === country) populateCities(cities);
+      } catch (_) {
+        if (cityHint && countrySelect.value === country) {
+          cityHint.textContent = "Type your city name directly";
+        }
+      }
+    });
+
+    function populateCities(cities) {
+      if (!cityList) return;
+      const frag = document.createDocumentFragment();
+      cities.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        frag.appendChild(opt);
+      });
+      cityList.innerHTML = "";
+      cityList.appendChild(frag);
+      if (cityHint) {
+        cityHint.textContent = cities.length
+          ? `${cities.length.toLocaleString()} cities loaded — start typing to search`
+          : "Type your city name directly";
+      }
+      if (cityInput) cityInput.value = "";
+    }
+  }
+
   /* 6. Accessible Form Validation (:user-invalid + ARIA live sync) & Submit */
   const form = document.getElementById("inquiry-form");
   if (form) {
@@ -416,7 +485,8 @@
       const fd = new FormData(form);
       const name = String(fd.get("name") || "").trim();
       const email = String(fd.get("email") || "").trim();
-      const location = String(fd.get("location") || "Not specified").trim();
+      const country = String(fd.get("country") || "Not specified").trim();
+      const city = String(fd.get("city") || "Not specified").trim();
       const service = String(fd.get("service") || "General Project");
       const message = String(fd.get("message") || "").trim();
 
@@ -424,7 +494,8 @@
         "New Phase 1 Inquiry — Nexzas Intelligence",
         `Name: ${name}`,
         `Email: ${email}`,
-        `Country & City: ${location}`,
+        `Country: ${country}`,
+        `City: ${city}`,
         `Track: ${service}`,
         `Summary: ${message}`
       ].join("\n");
