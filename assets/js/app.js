@@ -623,7 +623,7 @@ Preview First -> Working 2-3 screen link in days`
   const ticker = document.getElementById("hero-ticker");
   if (ticker) {
     const phrases = [
-      "IoT & Smart Machine Platforms",
+      "IoT, Embedded & Machine Automation",
       "Mobile App (iOS/Android)",
       "Custom Web & Admin Portals",
       "AI Workflow & WhatsApp Automation",
