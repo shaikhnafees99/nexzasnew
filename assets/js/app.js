@@ -246,7 +246,7 @@
   const ARCH_DATA = {
     edge: {
       title: "1. Hardware, SCADA, PLCs & Legacy Sources",
-      desc: "Connect existing SCADA systems, PLCs (Siemens, Allen-Bradley, Delta, Mitsubishi, Omron), HMIs, sensors, CNCs, solar inverters, weighbridges, or Tally/Excel exports without replacing your hardware.",
+      desc: "Connect existing SCADA systems, PLCs (Siemens, Rockwell/Allen-Bradley, Schneider Electric, Mitsubishi, ABB, Omron, Delta, Beckhoff, Keyence, Phoenix Contact), HMIs, sensors, or Tally/Excel exports without replacing your hardware.",
       bullets: [
         "Industrial protocols: SCADA / OPC UA, Modbus TCP/RTU, MQTT, RS-232/485, BLE & HTTP",
         "Zero-disruption local gateway buffers data safely during internet outages",
