@@ -339,32 +339,7 @@ Preview First -> Working 2-3 screen link in days`
   }
 
   /* ------------------------------------------------------------------------
-     7. Region Pricing Toggle (Global USD / India INR)
-     ------------------------------------------------------------------------ */
-  const regionBtns = document.querySelectorAll("[data-region-btn]");
-  const priceEls = document.querySelectorAll("[data-price-global][data-price-india]");
-  const noteEls = document.querySelectorAll("[data-note-global][data-note-india]");
-
-  if (regionBtns.length) {
-    regionBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const region = btn.dataset.regionBtn;
-        regionBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-        priceEls.forEach((el) => {
-          el.textContent = region === "india" ? el.dataset.priceIndia : el.dataset.priceGlobal;
-          el.classList.remove("is-pop");
-          void el.offsetWidth;
-          el.classList.add("is-pop");
-        });
-        noteEls.forEach((el) => {
-          el.textContent = region === "india" ? el.dataset.noteIndia : el.dataset.noteGlobal;
-        });
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     8. Accessible Form Validation (:user-invalid + ARIA live sync) & Submit
+     7. Accessible Form Validation (:user-invalid + ARIA live sync) & Submit
      ------------------------------------------------------------------------ */
   const form = document.getElementById("inquiry-form");
   if (form) {
