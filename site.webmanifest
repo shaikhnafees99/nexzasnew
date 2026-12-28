@@ -1,0 +1,17 @@
+{
+  "name": "Nexzas Intelligence",
+  "short_name": "Nexzas",
+  "description": "Senior full-stack Web, Mobile (Flutter), Desktop, IoT & AI Automation engineering — see a free interactive preview before you commit.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#00B8A9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
