@@ -637,18 +637,23 @@
             </div>
 
             <div class="form-row-2">
-              <div class="field">
+              <div class="field combo-field" id="country-combo">
                 <label for="inq-country">Country</label>
-                <select id="inq-country" name="country" required autocomplete="country-name" data-error="err-country">
-                  <option value="">Select your country…</option>
-                </select>
+                <div class="combo-wrap">
+                  <input id="inq-country" name="country" type="text" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-listbox" data-error="err-country" placeholder="Search country…">
+                  <button type="button" class="combo-toggle" tabindex="-1" aria-label="Toggle country list">▾</button>
+                  <ul id="country-listbox" class="combo-list" role="listbox" hidden></ul>
+                </div>
                 <div id="err-country" class="error-msg"><span role="img" aria-label="Error">!</span> Please select your country.</div>
               </div>
-              <div class="field">
+              <div class="field combo-field" id="city-combo">
                 <label for="inq-city">City</label>
-                <span id="city-hint" class="hint">Select a country to load all cities</span>
-                <input id="inq-city" name="city" type="text" list="city-options" required minlength="2" autocomplete="address-level2" aria-describedby="city-hint" data-error="err-city" placeholder="Type or choose your city">
-                <datalist id="city-options"></datalist>
+                <span id="city-hint" class="hint">Select a country first</span>
+                <div class="combo-wrap">
+                  <input id="inq-city" name="city" type="text" required minlength="2" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-listbox" aria-describedby="city-hint" data-error="err-city" placeholder="Search or type city…">
+                  <button type="button" class="combo-toggle" tabindex="-1" aria-label="Toggle city list">▾</button>
+                  <ul id="city-listbox" class="combo-list" role="listbox" hidden></ul>
+                </div>
                 <div id="err-city" class="error-msg"><span role="img" aria-label="Error">!</span> Please enter or select your city.</div>
               </div>
             </div>

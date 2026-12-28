@@ -300,74 +300,185 @@
     });
   }
 
-  /* 5b. Global Country -> All Existing Cities Dynamic Loader */
-  const countrySelect = document.getElementById("inq-country");
-  const cityInput = document.getElementById("inq-city");
-  const cityList = document.getElementById("city-options");
-  const cityHint = document.getElementById("city-hint");
-  const cityCache = new Map();
+  /* 5b. Searchable Country & City Combobox Dropdowns (222 countries + all cities) */
+  function createSearchableCombo({ rootId, inputId, listId, getItems, onSelect, emptyText }) {
+    const root = document.getElementById(rootId);
+    const input = document.getElementById(inputId);
+    const list = document.getElementById(listId);
+    const toggleBtn = root?.querySelector(".combo-toggle");
+    if (!root || !input || !list) return null;
 
-  if (countrySelect && Array.isArray(window.NEXZAS_COUNTRIES)) {
-    const frag = document.createDocumentFragment();
-    window.NEXZAS_COUNTRIES.forEach((country) => {
-      const opt = document.createElement("option");
-      opt.value = country;
-      opt.textContent = country;
-      frag.appendChild(opt);
-    });
-    countrySelect.appendChild(frag);
+    let activeIndex = -1;
+    let currentMatches = [];
 
-    countrySelect.addEventListener("change", async () => {
-      const country = countrySelect.value;
-      if (cityList) cityList.innerHTML = "";
-      if (!country) {
-        if (cityHint) cityHint.textContent = "Select a country to load all cities";
-        return;
+    const close = () => {
+      list.hidden = true;
+      root.classList.remove("is-open");
+      input.setAttribute("aria-expanded", "false");
+      activeIndex = -1;
+    };
+
+    const highlight = (idx) => {
+      const opts = list.querySelectorAll(".combo-option");
+      opts.forEach((o, i) => o.classList.toggle("is-active", i === idx));
+      if (idx >= 0 && opts[idx]) {
+        opts[idx].scrollIntoView({ block: "nearest" });
       }
+      activeIndex = idx;
+    };
 
-      if (cityCache.has(country)) {
-        const cached = cityCache.get(country);
-        populateCities(cached);
-        return;
-      }
-
-      if (cityHint) cityHint.textContent = `Loading cities for ${country}…`;
-      try {
-        const res = await fetch("https://countriesnow.space/api/v0.1/countries/cities", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ country })
-        });
-        if (!res.ok) throw new Error("API error");
-        const json = await res.json();
-        const cities = Array.isArray(json.data) ? json.data.sort((a, b) => a.localeCompare(b)) : [];
-        cityCache.set(country, cities);
-        if (countrySelect.value === country) populateCities(cities);
-      } catch (_) {
-        if (cityHint && countrySelect.value === country) {
-          cityHint.textContent = "Type your city name directly";
+    const render = (query = "") => {
+      const items = getItems() || [];
+      const q = query.trim().toLowerCase();
+      let matches;
+      if (!q) {
+        matches = items.slice(0, 80);
+      } else {
+        const starts = [];
+        const contains = [];
+        for (let i = 0; i < items.length; i++) {
+          const lower = items[i].toLowerCase();
+          if (lower.startsWith(q)) starts.push(items[i]);
+          else if (lower.includes(q)) contains.push(items[i]);
         }
+        matches = starts.concat(contains).slice(0, 80);
+      }
+      currentMatches = matches;
+      activeIndex = -1;
+
+      if (!matches.length) {
+        list.innerHTML = `<li class="combo-empty">${items.length ? "No exact match — you can keep what you typed" : emptyText}</li>`;
+      } else {
+        const frag = document.createDocumentFragment();
+        matches.forEach((val, idx) => {
+          const li = document.createElement("li");
+          li.className = "combo-option";
+          li.setAttribute("role", "option");
+          li.dataset.idx = String(idx);
+          li.textContent = val;
+          li.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            choose(val);
+          });
+          frag.appendChild(li);
+        });
+        list.innerHTML = "";
+        list.appendChild(frag);
+      }
+
+      list.hidden = false;
+      root.classList.add("is-open");
+      input.setAttribute("aria-expanded", "true");
+    };
+
+    const choose = (val) => {
+      input.value = val;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      close();
+      if (onSelect) onSelect(val);
+    };
+
+    input.addEventListener("focus", () => render(input.value));
+    input.addEventListener("input", () => render(input.value));
+    input.addEventListener("keydown", (e) => {
+      if (list.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        render(input.value);
+        return;
+      }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (currentMatches.length) highlight((activeIndex + 1) % currentMatches.length);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (currentMatches.length) highlight((activeIndex - 1 + currentMatches.length) % currentMatches.length);
+      } else if (e.key === "Enter" && !list.hidden && activeIndex >= 0 && currentMatches[activeIndex]) {
+        e.preventDefault();
+        choose(currentMatches[activeIndex]);
+      } else if (e.key === "Escape") {
+        close();
+      }
+    });
+    input.addEventListener("blur", () => setTimeout(close, 120));
+
+    toggleBtn?.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      if (list.hidden) {
+        input.focus();
+        render("");
+      } else {
+        close();
       }
     });
 
-    function populateCities(cities) {
-      if (!cityList) return;
-      const frag = document.createDocumentFragment();
-      cities.forEach((c) => {
-        const opt = document.createElement("option");
-        opt.value = c;
-        frag.appendChild(opt);
-      });
-      cityList.innerHTML = "";
-      cityList.appendChild(frag);
+    return { render, close };
+  }
+
+  const cityHint = document.getElementById("city-hint");
+  const cityInputEl = document.getElementById("inq-city");
+  const countryList = Array.isArray(window.NEXZAS_COUNTRIES) ? window.NEXZAS_COUNTRIES : [];
+  const cityCache = new Map();
+  let currentCities = [];
+  let selectedCountry = "";
+
+  const loadCitiesForCountry = async (country) => {
+    selectedCountry = country;
+    currentCities = [];
+    if (cityInputEl) cityInputEl.value = "";
+    if (!country) {
+      if (cityHint) cityHint.textContent = "Select a country first";
+      return;
+    }
+    if (cityCache.has(country)) {
+      currentCities = cityCache.get(country);
       if (cityHint) {
-        cityHint.textContent = cities.length
-          ? `${cities.length.toLocaleString()} cities loaded — start typing to search`
+        cityHint.textContent = currentCities.length
+          ? `${currentCities.length.toLocaleString()} cities ready — type to search`
           : "Type your city name directly";
       }
-      if (cityInput) cityInput.value = "";
+      return;
     }
-  }
+    if (cityHint) cityHint.textContent = `Loading cities for ${country}…`;
+    try {
+      const res = await fetch("https://countriesnow.space/api/v0.1/countries/cities", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ country })
+      });
+      if (!res.ok) throw new Error("API error");
+      const json = await res.json();
+      const cities = Array.isArray(json.data) ? json.data.sort((a, b) => a.localeCompare(b)) : [];
+      cityCache.set(country, cities);
+      if (selectedCountry === country) {
+        currentCities = cities;
+        if (cityHint) {
+          cityHint.textContent = cities.length
+            ? `${cities.length.toLocaleString()} cities ready — type to search`
+            : "Type your city name directly";
+        }
+      }
+    } catch (_) {
+      if (selectedCountry === country && cityHint) {
+        cityHint.textContent = "Type your city name directly";
+      }
+    }
+  };
+
+  createSearchableCombo({
+    rootId: "country-combo",
+    inputId: "inq-country",
+    listId: "country-listbox",
+    getItems: () => countryList,
+    onSelect: (val) => loadCitiesForCountry(val),
+    emptyText: "No countries available"
+  });
+
+  createSearchableCombo({
+    rootId: "city-combo",
+    inputId: "inq-city",
+    listId: "city-listbox",
+    getItems: () => currentCities,
+    emptyText: "Select a country above to load its cities"
+  });
 
   /* 6. Accessible Form Validation (:user-invalid + ARIA live sync) & Submit */
   const form = document.getElementById("inquiry-form");
