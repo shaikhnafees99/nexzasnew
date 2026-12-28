@@ -1001,15 +1001,16 @@ section {
 }
 
 .step-num {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--accent-bg);
   border: 1px solid var(--accent-border);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 700;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1017,13 +1018,13 @@ section {
   margin-top: 2px;
 }
 
-.steps-list strong {
+.steps-list li > div > strong {
   display: block;
   color: var(--text);
   margin-bottom: 0.15rem;
 }
 
-.steps-list span {
+.steps-list li > div > span {
   display: block;
   font-size: 0.92rem;
   color: var(--text-muted);
