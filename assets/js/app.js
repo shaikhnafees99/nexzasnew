@@ -221,6 +221,8 @@
 
     alertBtn?.addEventListener("click", () => {
       alertActive = !alertActive;
+      const cardEl = alertBtn.closest(".telemetry-card");
+      cardEl?.classList.toggle("is-alerting", alertActive);
       if (alertActive) {
         alertBtn.textContent = "Reset Normal";
         alertText.innerHTML = "<strong>WhatsApp Alert Sent:</strong> Cold Room #2 hit 8.1 °C — owner & supervisor notified in 1.4s.";
@@ -309,13 +311,25 @@ Preview First -> Working 2-3 screen link in days`
   };
 
   if (archTabs.length && archTitle && archDesc && archBullets && archCode) {
+    const stageOrder = ["edge", "api", "apps", "alerts"];
+    const flowFill = document.getElementById("arch-flow-fill");
+    const archPanel = document.getElementById("arch-panel");
+
     archTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const key = tab.dataset.stage;
         const data = ARCH_DATA[key];
         if (!data) return;
 
+        const idx = Math.max(0, stageOrder.indexOf(key));
+        if (flowFill) flowFill.style.transform = `translateX(${idx * 100}%)`;
+
         archTabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+        if (archPanel) {
+          archPanel.classList.remove("is-switching");
+          void archPanel.offsetWidth;
+          archPanel.classList.add("is-switching");
+        }
         archTitle.textContent = data.title;
         archDesc.textContent = data.desc;
         archBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
@@ -338,6 +352,9 @@ Preview First -> Working 2-3 screen link in days`
         regionBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
         priceEls.forEach((el) => {
           el.textContent = region === "india" ? el.dataset.priceIndia : el.dataset.priceGlobal;
+          el.classList.remove("is-pop");
+          void el.offsetWidth;
+          el.classList.add("is-pop");
         });
         noteEls.forEach((el) => {
           el.textContent = region === "india" ? el.dataset.noteIndia : el.dataset.noteGlobal;
@@ -581,5 +598,182 @@ Preview First -> Working 2-3 screen link in days`
       );
       reveals.forEach((el) => observer.observe(el));
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Motion Pause / Play Control (WCAG 2.2.2) + Ambient Constellation Canvas
+     ------------------------------------------------------------------------ */
+  let motionPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionBtns = document.querySelectorAll("[data-motion-toggle]");
+  const syncMotionUI = () => {
+    document.documentElement.classList.toggle("motion-paused", motionPaused);
+    motionBtns.forEach((btn) => {
+      btn.setAttribute("aria-label", motionPaused ? "Play animations" : "Pause animations");
+    });
+  };
+  syncMotionUI();
+  motionBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      motionPaused = !motionPaused;
+      syncMotionUI();
+    });
+  });
+
+  // Hero rotating capability ticker
+  const ticker = document.getElementById("hero-ticker");
+  if (ticker) {
+    const phrases = [
+      "IoT & Smart Machine Platforms",
+      "Mobile App (iOS/Android)",
+      "Custom Web & Admin Portals",
+      "AI Workflow & WhatsApp Automation",
+      "Legacy PHP & Java Rescue",
+      "Desktop & Hardware Bridges"
+    ];
+    let idx = 0;
+    setInterval(() => {
+      if (motionPaused || document.hidden) return;
+      ticker.classList.add("is-swapping");
+      setTimeout(() => {
+        idx = (idx + 1) % phrases.length;
+        ticker.textContent = phrases[idx];
+        ticker.classList.remove("is-swapping");
+      }, 280);
+    }, 2800);
+  }
+
+  // Interactive Magnetic Card Spotlight Glow (compositor-friendly CSS vars)
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".card, .stat-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        if (motionPaused) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+        card.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+      });
+    });
+  }
+
+  // Subtle 3D Tilt on Hero Telemetry Card
+  const heroTelemetry = document.querySelector(".telemetry-card");
+  if (heroTelemetry && window.matchMedia("(pointer: fine)").matches) {
+    heroTelemetry.addEventListener("pointermove", (e) => {
+      if (motionPaused) return;
+      const r = heroTelemetry.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      heroTelemetry.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
+    });
+    heroTelemetry.addEventListener("pointerleave", () => {
+      heroTelemetry.style.transform = "";
+    });
+  }
+
+  // Lightweight Hero Constellation Particle Canvas (auto-pauses offscreen)
+  const canvas = document.getElementById("hero-canvas");
+  const heroSection = document.getElementById("hero-section");
+  if (canvas && heroSection) {
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let nodes = [];
+    let pointer = { x: -9999, y: -9999 };
+    let inView = true;
+
+    const createNodes = () => {
+      const count = Math.min(52, Math.max(24, Math.floor((width * height) / 24000)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: 1.5 + Math.random() * 2.1,
+        amber: Math.random() < 0.18
+      }));
+    };
+
+    const resize = () => {
+      const rect = heroSection.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createNodes();
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    heroSection.addEventListener("pointermove", (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    });
+    heroSection.addEventListener("pointerleave", () => {
+      pointer.x = -9999;
+      pointer.y = -9999;
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => { inView = entries[0]?.isIntersecting ?? true; },
+        { threshold: 0.01 }
+      ).observe(heroSection);
+    }
+
+    const draw = () => {
+      if (inView && !document.hidden) {
+        const isLight =
+          document.querySelector('meta[name="color-scheme"]')?.content === "light" ||
+          (document.querySelector('meta[name="color-scheme"]')?.content === "light dark" &&
+            window.matchMedia("(prefers-color-scheme: light)").matches);
+
+        ctx.clearRect(0, 0, width, height);
+        const maxDist = 148;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!motionPaused) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+
+            const dxp = pointer.x - n.x;
+            const dyp = pointer.y - n.y;
+            const dp = Math.hypot(dxp, dyp);
+            if (dp < 150 && dp > 1) {
+              n.x -= (dxp / dp) * 0.45;
+              n.y -= (dyp / dp) * 0.45;
+            }
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * (isLight ? 0.22 : 0.28);
+              ctx.strokeStyle = `rgba(0, 184, 169, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = n.amber
+            ? (isLight ? "rgba(217, 119, 6, 0.72)" : "rgba(251, 191, 36, 0.85)")
+            : (isLight ? "rgba(13, 148, 136, 0.65)" : "rgba(45, 212, 191, 0.78)");
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
   }
 })();

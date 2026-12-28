@@ -14,8 +14,16 @@
   <rect width="800" height="450" fill="url(#bg3)"/>
   <circle cx="400" cy="225" r="240" fill="#0D9488" opacity="0.1"/>
 
-  <!-- Pipeline path -->
-  <path d="M125 225 H675" fill="none" stroke="url(#line3)" stroke-width="3.5" stroke-dasharray="8 6"/>
+  <!-- Pipeline path (animated flow) -->
+  <path d="M125 225 H675" fill="none" stroke="url(#line3)" stroke-width="3.5" stroke-dasharray="10 7">
+    <animate attributeName="stroke-dashoffset" from="34" to="0" dur="1.3s" repeatCount="indefinite"/>
+  </path>
+  <circle cx="125" cy="225" r="5.5" fill="#FBBF24">
+    <animate attributeName="cx" values="125;675" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="125" cy="225" r="4.5" fill="#5EEAD4">
+    <animate attributeName="cx" values="125;675" begin="1.7s" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
 
   <!-- Node 1: Legacy / Excel / Tally -->
   <g transform="translate(65,155)">

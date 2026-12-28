@@ -39,7 +39,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap">
 
   <link rel="stylesheet" href="/assets/css/styles.css">
 
@@ -167,6 +167,7 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Header -->
@@ -190,6 +191,10 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="icon-btn motion-toggle" data-motion-toggle aria-label="Pause animations" title="Pause or resume animations">
+          <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
         <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle color theme">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -235,16 +240,26 @@
 
   <main id="main-content">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" id="hero-section">
+      <div class="hero-aurora" aria-hidden="true">
+        <span class="aurora-orb aurora-orb-1"></span>
+        <span class="aurora-orb aurora-orb-2"></span>
+        <span class="aurora-orb aurora-orb-3"></span>
+      </div>
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Experienced Full-Stack &amp; IoT Engineering</span>
-          <h1>Turn Machines, Workflows &amp; Ideas Into <span class="gradient-text">Production Software.</span></h1>
-          <p class="hero-lead">
+          <span class="eyebrow hero-stagger"><span class="pulse-dot" aria-hidden="true"></span>Experienced Full-Stack &amp; IoT Engineering</span>
+          <h1 class="hero-stagger">Turn Machines, Workflows &amp; Ideas Into <span class="gradient-text">Production Software.</span></h1>
+          <div class="hero-stagger" style="margin-bottom:0.85rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;font-size:0.9rem;color:var(--text-subtle);">
+            <span>Specializing in:</span>
+            <span class="ticker-wrap" id="hero-ticker" aria-live="off">IoT &amp; Smart Machine Platforms</span>
+          </div>
+          <p class="hero-lead hero-stagger">
             Nexzas Intelligence bridges <strong>physical hardware &amp; industrial automation</strong> with polished <strong>Web dashboards, Mobile Apps (iOS &amp; Android), Desktop tools, and AI-powered workflows</strong> — engineered for <strong>International Clients</strong>.
           </p>
 
-          <div class="hero-offer-pill">
+          <div class="hero-offer-pill hero-stagger">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             <div>
               <strong>See It Before You Commit — Free Interactive Preview</strong>
@@ -252,15 +267,15 @@
             </div>
           </div>
 
-          <div class="btn-group">
+          <div class="btn-group hero-stagger">
             <a href="#contact" class="btn btn-primary">Request Free Interactive Preview</a>
             <a href="#architecture" class="btn btn-secondary">Explore How It Works</a>
           </div>
 
-          <div class="hero-meta">
+          <div class="hero-meta hero-stagger">
             <span>✓ Python · Java · Flutter · PHP</span>
             <span>✓ MQTT · BLE · PLC · REST APIs</span>
-            <span>✓ India · US · UK · EU · UAE</span>
+            <span>✓ International Clients · Worldwide</span>
           </div>
         </div>
 
@@ -303,25 +318,52 @@
       </div>
     </section>
 
+    <!-- Infinite Animated Capability Marquee -->
+    <div class="marquee-band" aria-label="Core technologies and services">
+      <div class="marquee-track">
+        <span class="marquee-item">IoT &amp; Smart Machines</span>
+        <span class="marquee-item alt">Mobile App (iOS/Android)</span>
+        <span class="marquee-item">Web Dashboards &amp; Portals</span>
+        <span class="marquee-item alt">AI Workflow Automation</span>
+        <span class="marquee-item">Desktop Automation</span>
+        <span class="marquee-item alt">Legacy PHP &amp; Java Rescue</span>
+        <span class="marquee-item">MQTT · BLE · Modbus / PLC</span>
+        <span class="marquee-item alt">WhatsApp &amp; PDF Alerts</span>
+        <span class="marquee-item">International Clients</span>
+        <span class="marquee-item alt">Free Interactive Preview</span>
+        <!-- Duplicate set for seamless loop -->
+        <span class="marquee-item" aria-hidden="true">IoT &amp; Smart Machines</span>
+        <span class="marquee-item alt" aria-hidden="true">Mobile App (iOS/Android)</span>
+        <span class="marquee-item" aria-hidden="true">Web Dashboards &amp; Portals</span>
+        <span class="marquee-item alt" aria-hidden="true">AI Workflow Automation</span>
+        <span class="marquee-item" aria-hidden="true">Desktop Automation</span>
+        <span class="marquee-item alt" aria-hidden="true">Legacy PHP &amp; Java Rescue</span>
+        <span class="marquee-item" aria-hidden="true">MQTT · BLE · Modbus / PLC</span>
+        <span class="marquee-item alt" aria-hidden="true">WhatsApp &amp; PDF Alerts</span>
+        <span class="marquee-item" aria-hidden="true">International Clients</span>
+        <span class="marquee-item alt" aria-hidden="true">Free Interactive Preview</span>
+      </div>
+    </div>
+
     <!-- Trust Metrics Strip -->
     <section class="section-tight" aria-label="Key capabilities summary">
       <div class="container">
         <div class="stats-grid">
-          <div class="stat-card reveal">
+          <div class="stat-card reveal reveal-delay-1">
             <div class="stat-num">Experienced</div>
             <p class="stat-label">Full-stack software, embedded &amp; automation delivery</p>
           </div>
-          <div class="stat-card reveal">
+          <div class="stat-card reveal reveal-delay-2">
             <div class="stat-num">4 Platforms</div>
-            <p class="stat-label">Web portals, Flutter iOS/Android, Desktop &amp; IoT edge</p>
+            <p class="stat-label">Web portals, Mobile App (iOS/Android), Desktop &amp; IoT edge</p>
           </div>
-          <div class="stat-card reveal">
+          <div class="stat-card reveal reveal-delay-3">
             <div class="stat-num">$0 / ₹0</div>
             <p class="stat-label">Upfront cost for a qualified 2–3 screen software preview</p>
           </div>
-          <div class="stat-card reveal">
+          <div class="stat-card reveal reveal-delay-4">
             <div class="stat-num">Global</div>
-            <p class="stat-label">Remote delivery for US, UK, EU, UAE, Australia &amp; India</p>
+            <p class="stat-label">Remote delivery for International Clients worldwide</p>
           </div>
         </div>
       </div>
@@ -475,7 +517,7 @@
           </button>
           <button type="button" class="arch-tab" role="tab" aria-selected="false" data-stage="apps">
             <span class="stage">Layer 03</span>
-            <strong>Web, Flutter &amp; Desktop</strong>
+            <strong>Web, Mobile &amp; Desktop</strong>
           </button>
           <button type="button" class="arch-tab" role="tab" aria-selected="false" data-stage="alerts">
             <span class="stage">Layer 04</span>
@@ -483,7 +525,11 @@
           </button>
         </div>
 
-        <div class="arch-panel reveal" role="tabpanel">
+        <div class="arch-flow-bar" aria-hidden="true">
+          <div class="arch-flow-fill" id="arch-flow-fill"></div>
+        </div>
+
+        <div class="arch-panel reveal" id="arch-panel" role="tabpanel">
           <div>
             <h3 id="arch-panel-title" style="font-size:1.4rem;">1. Hardware, Machines &amp; Legacy Sources</h3>
             <p id="arch-panel-desc">Connect existing PLCs, temperature sensors, CNCs, solar inverters, weighbridges, barcode scanners, or Tally/Excel exports without replacing your hardware.</p>
