@@ -1,0 +1,29 @@
+# Nexzas Intelligence
+
+> Official website: https://nexzasintelligence.com/
+> Contact: nexzasintelligence@gmail.com | WhatsApp: +91 96534 465441 | 24/7 Available Worldwide
+
+Nexzas Intelligence is an experienced IT, Digital Marketing, and engineering studio providing all digital and industrial software solutions in one place for International Clients (US, UK, EU, UAE, APAC, and worldwide).
+
+## Core Solution Pillars
+1. **Standalone IT & Software** — Custom Web Portals, Windows/macOS Desktop Software, Mobile Apps (iOS & Android), B2B ordering systems, ERP/API bridges, AI workflow automation, and zero-downtime legacy modernization.
+   - https://nexzasintelligence.com/services/web-mobile-app-development.html
+   - https://nexzasintelligence.com/services/ai-workflow-automation.html
+2. **Software + Machines (IoT, Embedded, SCADA & PLC)** — Machine embedding, machine automation, Web SCADA dashboards, OEM companion apps (iOS/Android), OPC UA, Modbus TCP/RTU, MQTT (TLS), RS-232/485, BLE, and automated WhatsApp/PDF audit alerts.
+   - https://nexzasintelligence.com/services/iot-machine-automation.html
+   - Supported industrial ecosystems: Siemens, Rockwell Automation (Allen-Bradley), Schneider Electric, Mitsubishi Electric, ABB, Omron, Delta Electronics, Beckhoff Automation, Keyence, Phoenix Contact.
+3. **UI/UX Design & Digital Marketing** — Wireframing, interactive prototypes, design systems, brand identity, technical & organic SEO, social media management, paid performance marketing, and conversion rate optimization (CRO).
+   - https://nexzasintelligence.com/services/ui-ux-digital-marketing.html
+4. **College Projects & Student Consultation** — Customized and ready-to-run final-year/capstone projects (Standalone Software or IoT/Embedded/SCADA/PLC/AI) with 1-on-1 walkthroughs, debugging, documentation guidance, and viva/demo preparation.
+   - https://nexzasintelligence.com/services/college-projects-consultation.html
+
+## Commercial & Billing Policy
+- **Software & Automation Builds:** Eligible for **Complete Working Phase 1 Project — Get Work Done First, Pay Later After Phase 1** (delivered on a live staging link after a 10-minute scope call; physical hardware, hosting, paid licenses, and on-site commissioning are client-owned).
+- **Digital Marketing, SEO, Social Media & Paid Ads:** **No Phase 1 or Pay Later** — all marketing engagements require standard upfront or monthly retainer billing. Third-party ad spend remains 100% client-owned.
+- Policy details: https://nexzasintelligence.com/terms.html
+
+## Engineering Guides & Insights
+- https://nexzasintelligence.com/insights/
+- https://nexzasintelligence.com/insights/smart-machine-iot-roi-guide.html
+- https://nexzasintelligence.com/insights/free-preview-before-paying-software-guide.html
+- https://nexzasintelligence.com/insights/modernize-legacy-php-java-systems.html
