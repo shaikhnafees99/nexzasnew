@@ -556,12 +556,18 @@
   }
 
   /* 5b. Searchable Country & City Combobox Dropdowns (222 countries + all cities) */
-  function createSearchableCombo({ rootId, inputId, listId, getItems, onSelect, emptyText }) {
+  function createSearchableCombo({ rootId, inputId, listId, getItems, onSelect, onClear, emptyText }) {
     const root = document.getElementById(rootId);
     const input = document.getElementById(inputId);
     const list = document.getElementById(listId);
     const toggleBtn = root?.querySelector(".combo-toggle");
+    const clearBtn = root?.querySelector(".combo-clear");
     if (!root || !input || !list) return null;
+
+    const syncClearBtn = () => {
+      if (clearBtn) clearBtn.hidden = !input.value;
+    };
+    syncClearBtn();
 
     let activeIndex = -1;
     let currentMatches = [];
@@ -628,13 +634,17 @@
 
     const choose = (val) => {
       input.value = val;
+      syncClearBtn();
       input.dispatchEvent(new Event("input", { bubbles: true }));
       close();
       if (onSelect) onSelect(val);
     };
 
     input.addEventListener("focus", () => render(input.value));
-    input.addEventListener("input", () => render(input.value));
+    input.addEventListener("input", () => {
+      syncClearBtn();
+      render(input.value);
+    });
     input.addEventListener("keydown", (e) => {
       if (list.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
         render(input.value);
@@ -655,6 +665,25 @@
     });
     input.addEventListener("blur", () => setTimeout(close, 120));
 
+    clearBtn?.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      input.value = "";
+      syncClearBtn();
+      if (onClear) onClear();
+      input.focus();
+      render("");
+    });
+
+    clearBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!input.value) return;
+      input.value = "";
+      syncClearBtn();
+      if (onClear) onClear();
+      input.focus();
+      render("");
+    });
+
     toggleBtn?.addEventListener("mousedown", (e) => {
       e.preventDefault();
       if (list.hidden) {
@@ -665,7 +694,7 @@
       }
     });
 
-    return { render, close };
+    return { render, close, syncClearBtn };
   }
 
   const cityHint = document.getElementById("city-hint");
@@ -692,7 +721,10 @@
   const loadCitiesForCountry = async (country) => {
     selectedCountry = country;
     currentCities = [];
-    if (cityInputEl) cityInputEl.value = "";
+    if (cityInputEl) {
+      cityInputEl.value = "";
+      cityCombo?.syncClearBtn?.();
+    }
     if (!country) {
       if (cityHint) cityHint.textContent = "Select a country first";
       return;
@@ -735,7 +767,7 @@
     }
   };
 
-  createSearchableCombo({
+  const countryCombo = createSearchableCombo({
     rootId: "country-combo",
     inputId: "inq-country",
     listId: "country-listbox",
@@ -743,6 +775,17 @@
     onSelect: (val) => {
       applyDialCode(val);
       loadCitiesForCountry(val);
+    },
+    onClear: () => {
+      selectedCountry = "";
+      currentCities = [];
+      applyDialCode("");
+      if (cityInputEl) {
+      cityInputEl.value = "";
+      cityCombo?.syncClearBtn?.();
+    }
+      if (cityHint) cityHint.textContent = "Select a country first";
+      cityCombo?.syncClearBtn?.();
     },
     emptyText: "No countries available"
   });
@@ -933,6 +976,8 @@
           if (dialInputEl) dialInputEl.value = "";
           if (cityHint) cityHint.textContent = "Select a country first";
           if (phoneHint) phoneHint.textContent = "Country code updates automatically when you select a country";
+          countryCombo?.syncClearBtn?.();
+          cityCombo?.syncClearBtn?.();
         } catch (_) {
           if (resultBox) {
             const waFollow = cfg.whatsappNumber

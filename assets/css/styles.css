@@ -1165,9 +1165,18 @@ section {
 .field textarea { min-height: 110px; resize: vertical; }
 
 .combo-wrap { position: relative; }
-.combo-wrap input { padding-right: 2.3rem; }
+.combo-wrap input { padding-right: 4rem; }
+.combo-clear {
+  position: absolute; top: 0; right: 2.05rem; bottom: 0; width: 1.9rem;
+  border: 0; background: transparent; color: var(--text-muted);
+  font-size: 1.15rem; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: color 0.15s ease;
+}
+.combo-clear:hover { color: var(--amber); }
+.combo-clear[hidden] { display: none; }
 .combo-toggle {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 2.2rem;
+  position: absolute; top: 0; right: 0; bottom: 0; width: 2.1rem;
   border: 0; background: transparent; color: var(--cyan); cursor: pointer;
 }
 .combo-field.is-open .combo-toggle { transform: rotate(180deg); color: var(--amber); }

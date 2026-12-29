@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"></noscript>
 
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229e">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229f">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -752,6 +752,7 @@
                 <span id="country-hint" class="hint">Type to search</span>
                 <div class="combo-wrap">
                   <input id="inq-country" name="country" type="text" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-listbox" aria-describedby="country-hint" data-error="err-country" placeholder="Search country…">
+                  <button type="button" class="combo-clear" aria-label="Clear country" title="Clear country" hidden>×</button>
                   <button type="button" class="combo-toggle" tabindex="-1" aria-label="Toggle country list">▾</button>
                   <ul id="country-listbox" class="combo-list" role="listbox" hidden></ul>
                 </div>
@@ -762,6 +763,7 @@
                 <span id="city-hint" class="hint">Select a country first</span>
                 <div class="combo-wrap">
                   <input id="inq-city" name="city" type="text" required minlength="2" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-listbox" aria-describedby="city-hint" data-error="err-city" placeholder="Search or type city…">
+                  <button type="button" class="combo-clear" aria-label="Clear city" title="Clear city" hidden>×</button>
                   <button type="button" class="combo-toggle" tabindex="-1" aria-label="Toggle city list">▾</button>
                   <ul id="city-listbox" class="combo-list" role="listbox" hidden></ul>
                 </div>
@@ -861,6 +863,6 @@
 
   <script src="/config.js?v=20261229e" defer></script>
   <script src="/assets/js/countries.js?v=20261229e" defer></script>
-  <script src="/assets/js/app.js?v=20261229e" defer></script>
+  <script src="/assets/js/app.js?v=20261229f" defer></script>
 </body>
 </html>
