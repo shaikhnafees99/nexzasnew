@@ -13,7 +13,7 @@ window.NEXZAS_CONFIG = {
   whatsappNumber: "919653465441",
   whatsappDisplay: "+91 96534 65441",
   whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to discuss a project and start Phase 1 (Pay Later).",
-  officeAddress: "Office no A2, Masjid Bandar East",
+  officeAddress: "Office no A2, 101 KN Patil Road, Masjid Bandar East, Mumbai, Maharashtra 400009",
   mapsUrl: "https://share.google/rcM41dWMDxdAzovfj",
   locationLabel: "Serving International Clients Worldwide (US, UK, EU, UAE, APAC)",
   workingHours: "24/7 Available · Worldwide Timezone Support",
