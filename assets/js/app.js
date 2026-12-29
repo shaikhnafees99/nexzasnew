@@ -160,10 +160,10 @@
   const heroTicker = document.getElementById("hero-ticker");
   if (heroTicker) {
     const disciplines = [
-      "IT Solutions & Software",
+      "Software Development",
+      "Standalone Web, Desktop & Mobile",
       "UI/UX Design & Branding",
       "Digital Marketing & SEO",
-      "Standalone Web, Desktop & Mobile",
       "IoT, Embedded & Machine Automation",
       "SCADA, PLC & Factory Control",
       "College Projects & Consultation"
@@ -368,7 +368,7 @@
     }
   };
 
-  let activeView = "scada";
+  let activeView = "business";
   let alertOn = false;
 
   const renderHeroDevice = (viewKey) => {
