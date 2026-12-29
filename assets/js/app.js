@@ -670,10 +670,24 @@
 
   const cityHint = document.getElementById("city-hint");
   const cityInputEl = document.getElementById("inq-city");
+  const dialInputEl = document.getElementById("inq-dial");
+  const phoneHint = document.getElementById("phone-hint");
   const countryList = Array.isArray(window.NEXZAS_COUNTRIES) ? window.NEXZAS_COUNTRIES : [];
+  const dialCodes = window.NEXZAS_DIAL_CODES && typeof window.NEXZAS_DIAL_CODES === "object" ? window.NEXZAS_DIAL_CODES : {};
   const cityCache = new Map();
   let currentCities = [];
   let selectedCountry = "";
+
+  const applyDialCode = (country) => {
+    if (!dialInputEl) return;
+    const code = dialCodes[country] || "";
+    dialInputEl.value = code;
+    if (phoneHint) {
+      phoneHint.textContent = code
+        ? `${country} (${code}) code added — phone number is optional`
+        : "Country code updates automatically when you select a country";
+    }
+  };
 
   const loadCitiesForCountry = async (country) => {
     selectedCountry = country;
@@ -726,7 +740,10 @@
     inputId: "inq-country",
     listId: "country-listbox",
     getItems: () => countryList,
-    onSelect: (val) => loadCitiesForCountry(val),
+    onSelect: (val) => {
+      applyDialCode(val);
+      loadCitiesForCountry(val);
+    },
     emptyText: "No countries available"
   });
 
@@ -736,6 +753,15 @@
     listId: "city-listbox",
     getItems: () => currentCities,
     emptyText: "Select a country above to load its cities"
+  });
+
+  // Also apply dial code if user types an exact country name manually
+  const countryInputEl = document.getElementById("inq-country");
+  countryInputEl?.addEventListener("input", () => {
+    const typed = countryInputEl.value.trim().toLowerCase();
+    const exact = countryList.find((c) => c.toLowerCase() === typed);
+    if (exact) applyDialCode(exact);
+    else if (!typed) applyDialCode("");
   });
 
   /* 6. Accessible Form Validation (:user-invalid + ARIA live sync) & Submit */
@@ -856,6 +882,9 @@
       const email = String(fd.get("email") || "").trim();
       const country = String(fd.get("country") || "Not specified").trim();
       const city = String(fd.get("city") || "Not specified").trim();
+      const dial = String(fd.get("country_code") || "").trim();
+      const phone = String(fd.get("phone") || "").trim();
+      const contactNo = phone ? [dial, phone].filter(Boolean).join(" ") : "Not provided";
       const service = String(fd.get("service") || "General Project");
       const message = String(fd.get("message") || "").trim();
 
@@ -863,6 +892,7 @@
         "New Phase 1 Inquiry — Nexzas Intelligence",
         `Name: ${name}`,
         `Email: ${email}`,
+        `Contact No: ${contactNo}`,
         `Country: ${country}`,
         `City: ${city}`,
         `Track: ${service}`,
@@ -874,6 +904,9 @@
         submitBtn.textContent = "Sending...";
         try {
           const payload = new FormData(form);
+          if (phone) payload.set("contact_no", contactNo);
+          payload.delete("country_code");
+          payload.delete("phone");
           payload.append("_subject", `New Inquiry: ${service} — ${name}`);
           if (cfg.formEndpoint.includes("formsubmit.co")) {
             payload.append("_template", "table");
@@ -897,6 +930,9 @@
             resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
           form.reset();
+          if (dialInputEl) dialInputEl.value = "";
+          if (cityHint) cityHint.textContent = "Select a country first";
+          if (phoneHint) phoneHint.textContent = "Country code updates automatically when you select a country";
         } catch (_) {
           if (resultBox) {
             const waFollow = cfg.whatsappNumber

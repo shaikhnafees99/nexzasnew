@@ -1143,6 +1143,10 @@ section {
 
 .field label { display: block; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.35rem; }
 .field .hint { display: block; font-size: 0.76rem; color: var(--text-subtle); margin-bottom: 0.35rem; }
+.label-opt { color: var(--text-subtle); font-weight: 500; text-transform: none; letter-spacing: 0.02em; }
+
+.phone-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0.65rem; }
+.phone-dial { font-family: var(--font-mono); text-align: center; color: var(--cyan); }
 
 .field input,
 .field select,
