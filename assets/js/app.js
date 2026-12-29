@@ -18,7 +18,17 @@
   const isMotionPaused = () =>
     document.documentElement.classList.contains("motion-paused") || prefersReduced();
 
-  /* 0. WCAG 2.2.2 Motion Pause/Play Control */
+  /* 0. Helper: strict HTML escaping for user-entered strings */
+  const escapeHtml = (str) =>
+    String(str).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
+
+  /* 0a. WCAG 2.2.2 Motion Pause/Play Control */
   const motionBtns = document.querySelectorAll("[data-motion-toggle]");
   const syncMotionButtons = (paused) => {
     document.documentElement.classList.toggle("motion-paused", paused);
@@ -871,13 +881,13 @@
           if (!res.ok) throw new Error("Network error");
           if (resultBox) {
             resultBox.hidden = false;
-            resultBox.innerHTML = `<h4>Inquiry received — thank you, ${name.replace(/</g, "&lt;")}.</h4><p>We'll reply to <strong>${email.replace(/</g, "&lt;")}</strong> within 1 business day to schedule your 10-minute scope call.</p>`;
+            resultBox.innerHTML = `<h4>Inquiry received — thank you, ${escapeHtml(name)}.</h4><p>We'll reply to <strong>${escapeHtml(email)}</strong> within 1 business day to schedule your 10-minute scope call.</p>`;
           }
           form.reset();
         } catch (_) {
           if (resultBox) {
             resultBox.hidden = false;
-            resultBox.innerHTML = `<h4>Quick handoff ready</h4><p>Send your brief directly via email below:</p><a class="btn btn-primary btn-sm" href="mailto:${cfg.email}?subject=${encodeURIComponent(`Phase 1 Inquiry: ${service}`)}&body=${encodeURIComponent(summary)}">Send via Email App</a>`;
+            resultBox.innerHTML = `<h4>Quick handoff ready</h4><p>Send your brief directly via email below:</p><a class="btn btn-primary btn-sm" href="mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(`Phase 1 Inquiry: ${service}`)}&body=${encodeURIComponent(summary)}">Send via Email App</a>`;
           }
         } finally {
           submitBtn.disabled = false;
@@ -886,14 +896,14 @@
         return;
       }
 
-      const mailtoHref = `mailto:${cfg.email}?subject=${encodeURIComponent(`Phase 1 Inquiry: ${service} — ${name}`)}&body=${encodeURIComponent(summary)}`;
+      const mailtoHref = `mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(`Phase 1 Inquiry: ${service} — ${name}`)}&body=${encodeURIComponent(summary)}`;
       const waBtn = cfg.whatsappNumber
         ? `<a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Send via WhatsApp</a>`
         : "";
 
       if (resultBox) {
         resultBox.hidden = false;
-        resultBox.innerHTML = `<h4>Your brief is ready, ${name.replace(/</g, "&lt;")}.</h4><p>Send it below — we respond within 1 business day with times for your 10-minute scope call.</p><div class="btn-group"><a class="btn btn-primary btn-sm" href="${mailtoHref}">Send via Email App</a>${waBtn}</div>`;
+        resultBox.innerHTML = `<h4>Your brief is ready, ${escapeHtml(name)}.</h4><p>Send it below — we respond within 1 business day with times for your 10-minute scope call.</p><div class="btn-group"><a class="btn btn-primary btn-sm" href="${mailtoHref}">Send via Email App</a>${waBtn}</div>`;
         resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });

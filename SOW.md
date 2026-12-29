@@ -128,7 +128,7 @@ Total HTML pages: **11** (10 indexed in `sitemap.xml` + `404.html` marked `noind
 - **`insights/index.html`:** Editorial guide listing linking all 3 articles.
 - **`insights/smart-machine-iot-roi-guide.html`:** OEM smart-machine monetization, 4-layer field-proof architecture, and rollout guide (`Article` + `BreadcrumbList` schema).
 - **`insights/free-preview-before-paying-software-guide.html`:** Complete Working Phase 1 Project buyer's guide & scope boundaries (`Article` + `BreadcrumbList` schema).
-- **`insights/modernize-legacy-php-java-systems.html`:** Zero-downtime legacy modernization guide (`Article` + `BreadcrumbList` schema). *(Filename slug preserved cleanly; zero language names inside titles/copy/metadata.)*
+- **`insights/modernize-legacy-software-systems.html`:** Zero-downtime legacy modernization guide (`Article` + `BreadcrumbList` schema). *(Filename slug preserved cleanly; zero language names inside titles/copy/metadata.)*
 
 ### 5.4 Trust & Utility Pages (`priority: 0.3` / `noindex`)
 - **`privacy.html`:** Inquiry data handling, zero ad cookies, NDA availability, contact email `nexzasintelligence@gmail.com`.
@@ -192,7 +192,7 @@ nexzasnew/
     ├── index.html
     ├── smart-machine-iot-roi-guide.html
     ├── free-preview-before-paying-software-guide.html
-    └── modernize-legacy-php-java-systems.html
+    └── modernize-legacy-software-systems.html
 ```
 
 ---
@@ -252,7 +252,7 @@ Keep Spaceship nameservers (`launch1.spaceship.net`, `launch2.spaceship.net`) an
 2. **Create & Push GitHub Repo:** Provide the repository URL (or push via commands in Section 9) to go live on `nexzasintelligence.com`.
 3. **Optional Direct Form Inbox:** Paste a free Formspree or Web3Forms HTTPS URL into `config.js` (`formEndpoint`) if inbox-direct submission without opening the user's email app is preferred.
 4. **Optional Social Links & Branded Email:** Add real LinkedIn/GitHub/YouTube/X URLs in `config.js`, and optionally forward `hello@nexzasintelligence.com` → `nexzasintelligence@gmail.com` via Cloudflare Email Routing or Spaceship email.
-5. **Optional URL Slug Rename (Pre-Launch Only):** Before submitting to Google, optionally rename `insights/modernize-legacy-php-java-systems.html` → `insights/modernize-legacy-systems.html` (and update links + `sitemap.xml`) if even the filename should avoid legacy language terms.
+5. **Optional URL Slug Rename (Pre-Launch Only):** Before submitting to Google, optionally rename `insights/modernize-legacy-software-systems.html` → `insights/modernize-legacy-systems.html` (and update links + `sitemap.xml`) if even the filename should avoid legacy language terms.
 
 ---
 

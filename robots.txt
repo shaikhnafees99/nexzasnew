@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /nexzas-intelligence.vcf
 
 Sitemap: https://nexzasintelligence.com/sitemap.xml

@@ -38,9 +38,11 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"></noscript>
 
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229b">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -199,7 +201,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand" aria-label="Nexzas Intelligence Home">
-        <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo">
+        <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo" decoding="async">
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
@@ -228,7 +230,7 @@
     <div class="drawer-scroller">
       <nav class="drawer-sheet" aria-label="Mobile menu">
         <div class="drawer-head">
-          <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo" style="height:30px;">
+          <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo" style="height:30px;" decoding="async">
           <button type="button" id="drawer-close" class="drawer-close" aria-label="Close menu" autofocus>✕</button>
         </div>
         <ul class="drawer-links">
@@ -270,7 +272,7 @@
             <span id="hero-ticker" class="ticker-value" aria-live="polite">IT Solutions &amp; Software</span>
           </div>
 
-          <p class="hero-lead hero-in">All solutions in one place for International Clients: <strong>Standalone Web, Desktop &amp; Mobile Apps (iOS/Android)</strong>, <strong>UI/UX Design &amp; Digital Marketing</strong>, and <strong>Software connected to IoT, Embedded, SCADA &amp; PLC machines.</strong></p>
+          <p class="hero-lead hero-in">Since 2026, Nexzas Intelligence serves startups, manufacturers, agencies &amp; students worldwide <strong>24/7</strong> with <strong>Standalone Web, Desktop &amp; Mobile Apps (iOS/Android)</strong>, <strong>UI/UX &amp; Digital Marketing</strong>, and software connecting <strong>10 major PLC, SCADA &amp; IoT ecosystems</strong> (software-only; no hardware supplied).</p>
 
           <div class="btn-group hero-in">
             <a href="#contact" class="btn btn-primary">Start Phase 1 — Pay Later</a>
@@ -492,7 +494,7 @@
 
           <aside class="explorer-stage hud-panel hud-brackets" id="explorer-stage" aria-live="polite">
             <div class="stage-visual">
-              <img id="stage-img" src="/assets/images/web-mobile-apps.svg" alt="Standalone Web, Desktop, and Mobile App showcase" width="800" height="450">
+              <img id="stage-img" src="/assets/images/web-mobile-apps.svg" alt="Standalone Web, Desktop, and Mobile App showcase" width="800" height="450" loading="lazy" decoding="async">
             </div>
             <div class="stage-meta">
               <small id="stage-kicker">Track 01 · IT &amp; Standalone Software</small>
@@ -629,7 +631,7 @@
           </article>
           <article class="article-col hud-panel hud-spot">
             <small>Modernization · 6 min</small>
-            <h3><a href="/insights/modernize-legacy-php-java-systems.html">Modernizing Legacy Software &amp; Spreadsheets Without Downtime</a></h3>
+            <h3><a href="/insights/modernize-legacy-software-systems.html">Modernizing Legacy Software &amp; Spreadsheets Without Downtime</a></h3>
             <p>Adding APIs, automated digests, and modern interfaces beside live operations.</p>
           </article>
         </div>
@@ -724,7 +726,8 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="inq-name">Full Name</label>
-                <input id="inq-name" name="name" type="text" required minlength="2" autocomplete="name" data-error="err-name" placeholder="Your name">
+                <span id="name-hint" class="hint">Your name or company</span>
+                <input id="inq-name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="name-hint" data-error="err-name" placeholder="Your name">
                 <div id="err-name" class="error-msg"><span role="img" aria-label="Error">!</span> Please enter your name.</div>
               </div>
               <div class="field">
@@ -738,8 +741,9 @@
             <div class="form-row-2">
               <div class="field combo-field" id="country-combo">
                 <label for="inq-country">Country</label>
+                <span id="country-hint" class="hint">Type to search</span>
                 <div class="combo-wrap">
-                  <input id="inq-country" name="country" type="text" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-listbox" data-error="err-country" placeholder="Search country…">
+                  <input id="inq-country" name="country" type="text" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-listbox" aria-describedby="country-hint" data-error="err-country" placeholder="Search country…">
                   <button type="button" class="combo-toggle" tabindex="-1" aria-label="Toggle country list">▾</button>
                   <ul id="country-listbox" class="combo-list" role="listbox" hidden></ul>
                 </div>
@@ -796,7 +800,7 @@
       <div class="footer-grid">
         <div>
           <a href="/" class="brand" style="margin-bottom:1rem;">
-            <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo brand-logo-footer">
+            <img src="/assets/images/nexzas-logo.png" alt="Nexzas Intelligence" width="495" height="168" class="brand-logo brand-logo-footer" decoding="async">
           </a>
           <p style="font-size:0.88rem;max-width:36ch;color:var(--text-muted);">All solutions in one place — IT Software, UI/UX Design, Digital Marketing, Standalone Web/Desktop/Mobile Apps (iOS/Android), IoT, Embedded, SCADA &amp; PLC.</p>
         </div>
@@ -816,7 +820,7 @@
             <li><a href="/insights/">Engineering Insights</a></li>
             <li><a href="/insights/smart-machine-iot-roi-guide.html">Smart Machine IoT Guide</a></li>
             <li><a href="/insights/free-preview-before-paying-software-guide.html">Phase 1 Pay Later Guide</a></li>
-            <li><a href="/insights/modernize-legacy-php-java-systems.html">Legacy Modernization Guide</a></li>
+            <li><a href="/insights/modernize-legacy-software-systems.html">Legacy Modernization Guide</a></li>
           </ul>
         </div>
         <div>
@@ -839,6 +843,6 @@
 
   <script src="/config.js" defer></script>
   <script src="/assets/js/countries.js" defer></script>
-  <script src="/assets/js/app.js?v=20261229" defer></script>
+  <script src="/assets/js/app.js?v=20261229b" defer></script>
 </body>
 </html>

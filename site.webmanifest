@@ -1,11 +1,11 @@
 {
   "name": "Nexzas Intelligence",
   "short_name": "Nexzas",
-  "description": "All digital and industrial solutions in one place — Standalone Web, Desktop & Mobile Apps (iOS/Android), or Software connected with Machines (IoT, Embedded, SCADA & PLC). Pay later after Phase 1.",
+  "description": "All digital solutions in one place — IT Software, Web/Desktop/Mobile Apps (iOS/Android), UI/UX Design, Digital Marketing, IoT, Embedded, SCADA & PLC software. 24/7 Worldwide.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080c15",
-  "theme_color": "#00b8a9",
+  "background_color": "#03060c",
+  "theme_color": "#00e5ff",
   "icons": [
     {
       "src": "/favicon-64.png",
