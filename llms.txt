@@ -11,6 +11,7 @@ Nexzas Intelligence is an experienced IT, Digital Marketing, and engineering stu
    - https://nexzasintelligence.com/services/ai-workflow-automation.html
 2. **Software + Machines (IoT, Embedded, SCADA & PLC)** — Machine embedding, machine automation, Web SCADA dashboards, OEM companion apps (iOS/Android), OPC UA, Modbus TCP/RTU, MQTT (TLS), RS-232/485, BLE, and automated WhatsApp/PDF audit alerts.
    - https://nexzasintelligence.com/services/iot-machine-automation.html
+   - https://nexzasintelligence.com/services/manufacturing-machine-app-development.html (Web & Mobile App Development for Manufacturing Machines — live status, alarms, downtime reporting, OEM companion apps)
    - Supported industrial ecosystems: Siemens, Rockwell Automation (Allen-Bradley), Schneider Electric, Mitsubishi Electric, ABB, Omron, Delta Electronics, Beckhoff Automation, Keyence, Phoenix Contact.
 3. **UI/UX Design & Digital Marketing** — Wireframing, interactive prototypes, design systems, brand identity, technical & organic SEO, social media management, paid performance marketing, and conversion rate optimization (CRO).
    - https://nexzasintelligence.com/services/ui-ux-digital-marketing.html
