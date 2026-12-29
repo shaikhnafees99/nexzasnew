@@ -7,7 +7,7 @@
 **Target Domain:** `https://nexzasintelligence.com` (Registrar: Spaceship · Nameservers: `launch1.spaceship.net`, `launch2.spaceship.net`)  
 **Target Hosting:** GitHub Pages (Static HTTPS + CDN via `CNAME` and `.nojekyll`)  
 **Official Contact Email:** `nexzasintelligence@gmail.com`  
-**WhatsApp Contact:** `+91 96534 465441` *(flagged for 10-digit verification — see Section 11)*  
+**WhatsApp Contact:** `+91 96534 65441` *(confirmed 10-digit number)*  
 **Availability Positioning:** 24/7 Available · Worldwide Timezone Support  
 **Git Status:** Branch `main` (`a2c7da8` — ready for remote push)
 
@@ -116,7 +116,7 @@ Total HTML pages: **11** (10 indexed in `sitemap.xml` + `404.html` marked `noind
 5. **Representative Blueprints (`#outcomes`, Warm Stone):** 3 borderless outcome columns (`OEM Smart Machinery`, `Cold-Chain · Pharma · Food`, `Standalone Business Systems`) + **White-Label Delivery Partner** strip.
 6. **Phase 1 Timeline (`#process`, Crisp White):** Clean `01 → 02 → 03` hairline steps for **Complete Working Phase 1 Project — Pay Later** paired with a dark **Phase 1 Scope Clarity** anchor tile.
 7. **Insights & FAQ (`#insights` / `#faq`, Warm Stone):** 3 editorial guide links + 5-item hairline `<details>` FAQ accordion.
-8. **Contact & Inquiry (`#contact`, Dark Slate):** Direct Email (`nexzasintelligence@gmail.com` + Copy button), WhatsApp (`+91 96534 465441` + Chat button), Coverage, **`24/7 Available`**, Official Spelling (`N-E-X-Z-A-S Intelligence`), and a crisp white accessible inquiry form with searchable **Country** & **City** comboboxes.
+8. **Contact & Inquiry (`#contact`, Dark Slate):** Direct Email (`nexzasintelligence@gmail.com` + Copy button), WhatsApp (`+91 96534 65441` + Chat button), Coverage, **`24/7 Available`**, Official Spelling (`N-E-X-Z-A-S Intelligence`), and a crisp white accessible inquiry form with searchable **Country** & **City** comboboxes.
 9. **Footer (Deep Slate):** Official logo, categorized internal links, copyright, and trademark notice covering all 10 industrial brands.
 
 ### 5.2 Dedicated Service Pages (`priority: 0.9`)
@@ -248,7 +248,7 @@ Keep Spaceship nameservers (`launch1.spaceship.net`, `launch2.spaceship.net`) an
 ---
 
 ## 11. Open Action Items (Owner: Client / Next Step)
-1. **Verify WhatsApp Number:** `+91 96534 465441` contains **11 digits** after `+91` instead of the standard 10 digits for Indian mobile numbers. Confirm the exact 10-digit number to update `config.js`, `index.html` (`wa.me/` link + JSON-LD `telephone`).
+1. **WhatsApp Number (Resolved):** Confirmed as **`+91 96534 65441`** (updated across `config.js`, `index.html`, service pages, `nexzas-intelligence.vcf`, and `llms.txt`).
 2. **Create & Push GitHub Repo:** Provide the repository URL (or push via commands in Section 9) to go live on `nexzasintelligence.com`.
 3. **Optional Direct Form Inbox:** Paste a free Formspree or Web3Forms HTTPS URL into `config.js` (`formEndpoint`) if inbox-direct submission without opening the user's email app is preferred.
 4. **Optional Social Links & Branded Email:** Add real LinkedIn/GitHub/YouTube/X URLs in `config.js`, and optionally forward `hello@nexzasintelligence.com` → `nexzasintelligence@gmail.com` via Cloudflare Email Routing or Spaceship email.

@@ -9,9 +9,9 @@ window.NEXZAS_CONFIG = {
   domain: "nexzasintelligence.com",
   siteUrl: "https://nexzasintelligence.com",
   email: "nexzasintelligence@gmail.com",
-  // WhatsApp number (verify digit count — currently 11 digits after +91 as provided)
-  whatsappNumber: "9196534465441",
-  whatsappDisplay: "+91 96534 465441",
+  // WhatsApp number (confirmed 10 digits after +91)
+  whatsappNumber: "919653465441",
+  whatsappDisplay: "+91 96534 65441",
   whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to discuss a project and start Phase 1 (Pay Later).",
   locationLabel: "Serving International Clients Worldwide (US, UK, EU, UAE, APAC)",
   workingHours: "24/7 Available · Worldwide Timezone Support",
