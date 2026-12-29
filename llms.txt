@@ -18,7 +18,8 @@ Nexzas Intelligence is an experienced IT, Digital Marketing, and engineering stu
    - https://nexzasintelligence.com/services/college-projects-consultation.html
 
 ## Commercial & Billing Policy
-- **Software & Automation Builds:** Eligible for **Complete Working Phase 1 Project — Get Work Done First, Pay Later After Phase 1** (delivered on a live staging link after a 10-minute scope call; physical hardware, hosting, paid licenses, and on-site commissioning are client-owned).
+- **Hardware Policy:** **Software & Integration Only — Nexzas Intelligence does NOT supply, sell, or manufacture physical hardware.** All PLCs, sensors, gateways, embedded boards, and machines are provided by the client.
+- **Software & Automation Builds:** Eligible for **Complete Working Phase 1 Project — Get Work Done First, Pay Later After Phase 1** (delivered on a live staging link after a 10-minute scope call; cloud hosting, paid licenses, and on-site commissioning are client-owned).
 - **Digital Marketing, SEO, Social Media & Paid Ads:** **No Phase 1 or Pay Later** — all marketing engagements require standard upfront or monthly retainer billing. Third-party ad spend remains 100% client-owned.
 - Policy details: https://nexzasintelligence.com/terms.html
 
