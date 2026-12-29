@@ -873,21 +873,36 @@
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
         try {
+          const payload = new FormData(form);
+          payload.append("_subject", `New Inquiry: ${service} — ${name}`);
+          payload.append("_template", "table");
+          payload.append("_captcha", "false");
           const res = await fetch(cfg.formEndpoint, {
             method: "POST",
-            body: fd,
+            body: payload,
             headers: { Accept: "application/json" }
           });
-          if (!res.ok) throw new Error("Network error");
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.success === "false" || data.success === false) {
+            throw new Error(data.message || "Form endpoint pending activation");
+          }
           if (resultBox) {
+            const waFollow = cfg.whatsappNumber
+              ? ` <a class="btn btn-outline-light btn-sm" style="margin-top:0.65rem;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Also Ping on WhatsApp</a>`
+              : "";
             resultBox.hidden = false;
-            resultBox.innerHTML = `<h4>Inquiry received — thank you, ${escapeHtml(name)}.</h4><p>We'll reply to <strong>${escapeHtml(email)}</strong> within 1 business day to schedule your 10-minute scope call.</p>`;
+            resultBox.innerHTML = `<h4>Inquiry sent — thank you, ${escapeHtml(name)}.</h4><p>We received your brief and will reply to <strong>${escapeHtml(email)}</strong> within 1 business day.</p>${waFollow}`;
+            resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
           form.reset();
         } catch (_) {
           if (resultBox) {
+            const waFollow = cfg.whatsappNumber
+              ? `<a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Send via WhatsApp</a>`
+              : "";
             resultBox.hidden = false;
-            resultBox.innerHTML = `<h4>Quick handoff ready</h4><p>Send your brief directly via email below:</p><a class="btn btn-primary btn-sm" href="mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(`Phase 1 Inquiry: ${service}`)}&body=${encodeURIComponent(summary)}">Send via Email App</a>`;
+            resultBox.innerHTML = `<h4>Quick handoff ready</h4><p>Send your brief directly via email or WhatsApp below:</p><div class="btn-group"><a class="btn btn-primary btn-sm" href="mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(`Project Inquiry: ${service} — ${name}`)}&body=${encodeURIComponent(summary)}">Send via Email App</a>${waFollow}</div>`;
+            resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
         } finally {
           submitBtn.disabled = false;
