@@ -875,16 +875,18 @@
         try {
           const payload = new FormData(form);
           payload.append("_subject", `New Inquiry: ${service} — ${name}`);
-          payload.append("_template", "table");
-          payload.append("_captcha", "false");
+          if (cfg.formEndpoint.includes("formsubmit.co")) {
+            payload.append("_template", "table");
+            payload.append("_captcha", "false");
+          }
           const res = await fetch(cfg.formEndpoint, {
             method: "POST",
             body: payload,
             headers: { Accept: "application/json" }
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.success === "false" || data.success === false) {
-            throw new Error(data.message || "Form endpoint pending activation");
+          if (!res.ok || data.ok === false || data.success === "false" || data.success === false) {
+            throw new Error(data.message || "Form submission failed");
           }
           if (resultBox) {
             const waFollow = cfg.whatsappNumber

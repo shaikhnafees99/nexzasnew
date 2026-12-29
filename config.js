@@ -15,9 +15,8 @@ window.NEXZAS_CONFIG = {
   whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to discuss a project and start Phase 1 (Pay Later).",
   locationLabel: "Serving International Clients Worldwide (US, UK, EU, UAE, APAC)",
   workingHours: "24/7 Available · Worldwide Timezone Support",
-  // Direct inquiry delivery (FormSubmit AJAX — click the one-time activation email sent to nexzasintelligence@gmail.com after the first live submission).
-  // You can also swap this for a Formspree or Web3Forms HTTPS endpoint anytime.
-  formEndpoint: "https://formsubmit.co/ajax/nexzasintelligence@gmail.com",
+  // Direct inquiry delivery via Formspree (delivers straight to nexzasintelligence@gmail.com).
+  formEndpoint: "https://formspree.io/f/mkjbyqen",
   social: {
     linkedin: "",
     github: "",
