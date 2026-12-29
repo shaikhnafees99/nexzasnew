@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#03060c">
 
   <title>College Projects &amp; Student Consultation — Custom &amp; Ready | Nexzas Intelligence</title>
   <meta name="description" content="Customized and ready-to-run college projects plus 1-on-1 student consultation across Web, Desktop, Mobile Apps (iOS/Android), IoT, Embedded, SCADA, PLC, and AI. Includes walkthroughs, debugging, documentation guidance, and viva prep. 24/7 support.">
@@ -22,8 +23,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229">
 
   <script type="application/ld+json">
   {
@@ -50,6 +51,7 @@
   </script>
 </head>
 <body>
+  <div class="scroll-laser" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -63,7 +65,11 @@
         <a href="/services/college-projects-consultation.html" aria-current="page">Students</a>
         <a href="/insights/">Insights</a>
       </nav>
-      <div class="header-actions band-dark" style="background:transparent;">
+      <div class="header-actions">
+        <button type="button" class="icon-btn motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Pause animations" title="Pause animations">
+          <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
         <a href="/#contact" class="btn btn-primary btn-sm header-cta">Ask a Mentor</a>
         <button type="button" id="drawer-open" class="menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -82,6 +88,7 @@
         <li><a href="/">Home</a></li>
         <li><a href="/services/web-mobile-app-development.html">Web, Desktop &amp; Mobile Apps</a></li>
         <li><a href="/services/iot-machine-automation.html">IoT, Embedded, SCADA &amp; PLC</a></li>
+        <li><a href="/services/ui-ux-digital-marketing.html">UI/UX &amp; Digital Marketing</a></li>
         <li><a href="/services/ai-workflow-automation.html">AI &amp; Workflow Automation</a></li>
         <li><a href="/services/college-projects-consultation.html" aria-current="page">College Projects &amp; Consultation</a></li>
         <li><a href="/insights/">Insights</a></li>
@@ -99,36 +106,36 @@
         <p class="hero-lead">Practical guidance from an experienced engineering team for final-year, capstone, diploma, and mini-projects — whether you need a standalone software build or a hardware-connected IoT, Embedded, SCADA, or PLC project.</p>
         <div class="btn-group">
           <a href="/#contact" class="btn btn-primary">Discuss Your Project</a>
-          <a href="https://wa.me/9196534465441" target="_blank" rel="noopener noreferrer" data-whatsapp-link class="btn btn-outline-dark">Chat on WhatsApp</a>
+          <a href="https://wa.me/9196534465441" target="_blank" rel="noopener noreferrer" data-whatsapp-link class="btn btn-outline-light">Chat on WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <section class="band-white">
+    <section class="band-deck">
       <div class="container container-narrow prose">
         <h2>How We Support Students (Consultation Contexts)</h2>
         <div class="grid-2" style="margin:1.5rem 0;">
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>1. Topic Selection &amp; Planning</h3>
             <p>Shortlist a realistic, impressive project title that fits your branch, rubric, hardware budget, and final submission deadline.</p>
           </div>
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>2. Custom Project Development</h3>
             <p>Tailored project builds matching your exact supervisor problem statement, custom features, datasets, or sensor specifications.</p>
           </div>
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>3. Ready-to-Run Reference Projects</h3>
             <p>Tested, working starter projects you can study, customize, and run quickly for tight academic deadlines.</p>
           </div>
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>4. 1-on-1 Walkthroughs &amp; Viva Prep</h3>
             <p>Step-by-step architecture and module explanations, flow diagrams, documentation structure guidance, and mock viva Q&amp;A.</p>
           </div>
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>5. Debugging &amp; Stuck-Project Rescue</h3>
             <p>Fix broken local setups, failing sensor/PLC links, deployment errors, or integration bugs right before lab reviews.</p>
           </div>
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>6. Hardware &amp; Live Demo Setup</h3>
             <p>Practical setup guidance for IoT nodes, embedded boards, dashboards, mobile apps, and reliable presentation-day demos.</p>
           </div>
@@ -165,6 +172,6 @@
     </div>
   </footer>
   <script src="/config.js" defer></script>
-  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/app.js?v=20261229" defer></script>
 </body>
 </html>

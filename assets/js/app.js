@@ -1,5 +1,7 @@
 /* ==========================================================================
-   Nexzas Intelligence — Clean Progressive Enhancement
+   Nexzas Intelligence — Sci-Fi Command-Center Progressive Enhancement
+   Constellation HUD · Orbital Ticker · 3-Tab Console · 6-Track Explorer
+   Searchable Worldwide Country & City · WCAG Motion Pause/Play
    ========================================================================== */
 (() => {
   "use strict";
@@ -11,6 +13,186 @@
     whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to start Phase 1 (Pay Later).",
     formEndpoint: ""
   };
+
+  const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMotionPaused = () =>
+    document.documentElement.classList.contains("motion-paused") || prefersReduced();
+
+  /* 0. WCAG 2.2.2 Motion Pause/Play Control */
+  const motionBtns = document.querySelectorAll("[data-motion-toggle]");
+  const syncMotionButtons = (paused) => {
+    document.documentElement.classList.toggle("motion-paused", paused);
+    motionBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Resume animations" : "Pause animations");
+      btn.title = paused ? "Resume animations" : "Pause animations";
+    });
+  };
+  if (motionBtns.length) {
+    let saved = null;
+    try { saved = localStorage.getItem("nexzas_motion_paused"); } catch (_) {}
+    if (saved === "1") syncMotionButtons(true);
+    motionBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = !document.documentElement.classList.contains("motion-paused");
+        syncMotionButtons(next);
+        try { localStorage.setItem("nexzas_motion_paused", next ? "1" : "0"); } catch (_) {}
+      });
+    });
+  }
+
+  /* 0b. Scroll Laser Progress Fallback (when animation-timeline: scroll() unavailable) */
+  const laser = document.querySelector(".scroll-laser");
+  if (laser && !CSS.supports("animation-timeline: scroll()")) {
+    const updateLaser = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      laser.style.transform = `scaleX(${pct})`;
+    };
+    window.addEventListener("scroll", updateLaser, { passive: true });
+    updateLaser();
+  }
+
+  /* 0c. Hero Holographic Constellation Canvas (auto-pauses offscreen/hidden/paused) */
+  const heroCanvas = document.getElementById("hero-canvas");
+  if (heroCanvas) {
+    const ctx = heroCanvas.getContext("2d");
+    const heroSection = heroCanvas.closest(".hero");
+    let nodes = [];
+    let rafId = null;
+    let inView = true;
+    let width = 0;
+    let height = 0;
+
+    const initNodes = () => {
+      const rect = heroCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(rect.width, 320);
+      height = Math.max(rect.height, 320);
+      heroCanvas.width = Math.round(width * dpr);
+      heroCanvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = width < 700 ? 24 : 46;
+      nodes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: Math.random() * 1.8 + 1,
+        amber: i % 6 === 0
+      }));
+    };
+
+    const drawFrame = () => {
+      ctx.clearRect(0, 0, width, height);
+      const maxDist = width < 700 ? 95 : 138;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (!isMotionPaused()) {
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > width) a.vx *= -1;
+          if (a.y < 0 || a.y > height) a.vy *= -1;
+        }
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = a.amber ? "rgba(255, 170, 0, 0.72)" : "rgba(0, 229, 255, 0.72)";
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d = Math.hypot(dx, dy);
+          if (d < maxDist) {
+            const alpha = (1 - d / maxDist) * 0.24;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle =
+              a.amber || b.amber
+                ? `rgba(255, 170, 0, ${alpha.toFixed(3)})`
+                : `rgba(0, 229, 255, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      if (inView && !document.hidden) {
+        rafId = requestAnimationFrame(drawFrame);
+      } else {
+        rafId = null;
+      }
+    };
+
+    initNodes();
+    drawFrame();
+
+    window.addEventListener("resize", () => {
+      initNodes();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && inView && !rafId) rafId = requestAnimationFrame(drawFrame);
+    });
+    if ("IntersectionObserver" in window && heroSection) {
+      new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting);
+          if (inView && !document.hidden && !rafId) rafId = requestAnimationFrame(drawFrame);
+        },
+        { threshold: 0.02 }
+      ).observe(heroSection);
+    }
+  }
+
+  /* 0d. Hero Rotating Discipline Ticker */
+  const heroTicker = document.getElementById("hero-ticker");
+  if (heroTicker) {
+    const disciplines = [
+      "IT Solutions & Software",
+      "UI/UX Design & Branding",
+      "Digital Marketing & SEO",
+      "Standalone Web, Desktop & Mobile",
+      "IoT, Embedded & Machine Automation",
+      "SCADA, PLC & Factory Control",
+      "College Projects & Consultation"
+    ];
+    let tickerIdx = 0;
+    setInterval(() => {
+      if (isMotionPaused() || document.hidden) return;
+      heroTicker.classList.add("is-swapping");
+      setTimeout(() => {
+        tickerIdx = (tickerIdx + 1) % disciplines.length;
+        heroTicker.textContent = disciplines[tickerIdx];
+        heroTicker.classList.remove("is-swapping");
+      }, 240);
+    }, 2800);
+  }
+
+  /* 0e. Magnetic Spotlight Hover Tracking & Subtle 3D Tilt */
+  document.querySelectorAll(".hud-spot").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      if (isMotionPaused()) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  });
+
+  const deviceFrame = document.querySelector(".device-frame");
+  if (deviceFrame && window.matchMedia("(pointer: fine)").matches) {
+    deviceFrame.addEventListener("pointermove", (e) => {
+      if (isMotionPaused()) return;
+      const r = deviceFrame.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      deviceFrame.style.transform = `perspective(1000px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 5).toFixed(2)}deg)`;
+    });
+    deviceFrame.addEventListener("pointerleave", () => {
+      deviceFrame.style.transform = "";
+    });
+  }
 
   /* 1. Footer Year & Contact Hydration */
   document.querySelectorAll("[data-year]").forEach((el) => {
@@ -112,7 +294,7 @@
     });
   });
 
-  /* 4. Hero Multi-Device Showcase Switcher (Business App <-> SCADA / PLC) */
+  /* 4. Hero 3-Tab Command Console (SCADA / PLC · Business App · UI/UX & Growth) */
   const heroTabs = document.querySelectorAll(".showcase-tab[data-view]");
   const chromeTitle = document.getElementById("device-title");
   const chromeStatus = document.getElementById("device-status");
@@ -124,7 +306,7 @@
 
   const HERO_VIEWS = {
     scada: {
-      title: "nexzas-ops / plant-scada-view",
+      title: "nexzas-ops // plant-scada-hud",
       status: "● OPC UA · CONNECTED",
       kpis: [
         { label: "Cold Room #2", val: "4.1 °C", sub: "Within range", warn: false },
@@ -141,21 +323,38 @@
       simLabel: "Test Alert"
     },
     business: {
-      title: "nexzas-portal / operations-suite",
+      title: "nexzas-portal // ops-suite",
       status: "● SYNCED · LIVE",
       kpis: [
         { label: "Open Orders", val: "128", sub: "19 due today", warn: false },
         { label: "On-Time Rate", val: "97.8%", sub: "Last 30 days", warn: false },
-        { label: "Pending Approvals", val: "6", sub: "Needs review", warn: true }
+        { label: "Approvals", val: "6", sub: "Needs review", warn: true }
       ],
       heads: ["Module", "Channel", "Status"],
       rows: [
         ["Dealer Ordering Portal", "Web + Mobile", "Active", false],
         ["Field Dispatch App", "iOS / Android", "Synced", false],
-        ["Daily Summary Report", "Auto PDF", "Scheduled", false]
+        ["Daily Executive Digest", "Auto PDF", "Scheduled", false]
       ],
-      strip: "Standalone software delivered across Web, Desktop & Mobile (iOS/Android).",
+      strip: "Standalone IT & business software delivered across Web, Desktop & Mobile (iOS/Android).",
       simLabel: "Preview Digest"
+    },
+    growth: {
+      title: "nexzas-growth // uiux-seo-hud",
+      status: "● CAMPAIGNS · ACTIVE",
+      kpis: [
+        { label: "Organic Reach", val: "+214%", sub: "Technical SEO", warn: false },
+        { label: "Conv. Rate", val: "4.8%", sub: "UI/UX redesign", warn: false },
+        { label: "Ad Campaigns", val: "5.2x", sub: "ROAS active", warn: true }
+      ],
+      heads: ["Stream", "Focus", "Status"],
+      rows: [
+        ["UI/UX Design System", "Prototypes + Flows", "Approved", false],
+        ["Search & Content SEO", "Global Rankings", "Climbing", false],
+        ["Performance & Social", "Lead Generation", "Optimizing", true]
+      ],
+      strip: "High-converting UI/UX design paired with SEO, social media & performance marketing.",
+      simLabel: "Boost Signal"
     }
   };
 
@@ -209,18 +408,30 @@
         } else {
           renderHeroDevice("scada");
         }
-      } else {
+      } else if (activeView === "business") {
         if (alertOn) {
           stripText.textContent = "08:00 AM Digest Ready: 128 orders · 19 dispatches · 6 approvals attached as PDF.";
           simBtn.textContent = "Reset";
         } else {
           renderHeroDevice("business");
         }
+      } else {
+        if (alertOn) {
+          stripText.textContent = "Campaign Signal: +38 qualified leads captured via redesigned funnel & SEO landing pages.";
+          simBtn.textContent = "Reset";
+          const second = kpiWrap.querySelectorAll(".ui-kpi")[1];
+          if (second) {
+            second.querySelector("strong").textContent = "6.1%";
+            second.querySelector("span").textContent = "Live lift";
+          }
+        } else {
+          renderHeroDevice("growth");
+        }
       }
     });
   }
 
-  /* 5. Samsara-Style [+] Split-Pane Capability Explorer */
+  /* 5. [+] Split-Pane Capability Explorer (6 Tracks) */
   const expTriggers = document.querySelectorAll(".explorer-trigger[data-exp]");
   const expStage = document.getElementById("explorer-stage");
   const stageImg = document.getElementById("stage-img");
@@ -233,11 +444,11 @@
     apps: {
       img: "/assets/images/web-mobile-apps.svg",
       alt: "Standalone Web, Desktop, and Mobile App showcase",
-      kicker: "Track A · Standalone Software",
+      kicker: "Track 01 · IT & Standalone Software",
       title: "Web, Desktop & Mobile Apps (iOS/Android)",
       desc: "Clean, scalable business software delivered without hardware dependencies — ready to grow from Phase 1 into enterprise production.",
       specs: [
-        "Customer & admin web portals built for speed and search visibility",
+        "Customer & admin web portals engineered for speed and search visibility",
         "Cross-platform Mobile Apps (iOS & Android) with offline sync",
         "Windows & macOS desktop tools for operations & local databases"
       ]
@@ -245,7 +456,7 @@
     iot: {
       img: "/assets/images/iot-machines.svg",
       alt: "IoT, Embedded, and Machine Automation architecture",
-      kicker: "Track B · Software + Machines",
+      kicker: "Track 02 · Software + Machines",
       title: "IoT, Embedded & Machine Automation",
       desc: "Connect OEM equipment, sensors, and embedded controllers directly to live cloud dashboards, companion apps, and automated control logic.",
       specs: [
@@ -257,13 +468,25 @@
     scada: {
       img: "/assets/images/iot-machines.svg",
       alt: "Web SCADA and PLC monitoring dashboard flow",
-      kicker: "Track B · Industrial Control",
+      kicker: "Track 02 · Industrial Control",
       title: "Web SCADA & PLC Integration",
       desc: "Modern operator dashboards, alarm management, and shift logging across 10 major PLC and industrial automation ecosystems.",
       specs: [
         "Siemens, Rockwell (Allen-Bradley), Schneider, Mitsubishi, ABB & more",
         "OPC UA, Modbus TCP/RTU, MQTT (TLS), RS-232/485 & BLE",
         "Browser & mobile visibility without replacing existing plant hardware"
+      ]
+    },
+    uiux: {
+      img: "/assets/images/ui-ux-marketing.svg",
+      alt: "UI/UX Design Systems, SEO, and Digital Marketing Analytics HUD",
+      kicker: "Track 03 · UI/UX Design & Digital Marketing",
+      title: "UI/UX Design, Branding & Digital Marketing",
+      desc: "Futuristic, conversion-first interfaces paired with technical SEO, social media campaigns, and measurable performance marketing.",
+      specs: [
+        "Wireframing, interactive prototypes, design systems & brand identity",
+        "Technical & on-page SEO engineered to rank globally",
+        "Social media, paid performance ads & conversion rate optimization"
       ]
     },
     ai: {
@@ -273,7 +496,7 @@
       title: "AI Automation & Legacy Modernization",
       desc: "Eliminate manual spreadsheets, connect ERP/accounting systems, and upgrade aging software module by module with zero downtime.",
       specs: [
-        "Instant automated shift digests & compliance reports on WhatsApp/Email",
+        "Automated shift digests & compliance reports on WhatsApp/Email",
         "Document extraction, anomaly alerts & AI-assisted workflows",
         "Zero-downtime API bridges, security hardening & AMC support"
       ]
@@ -283,10 +506,10 @@
       alt: "Custom and ready college software and IoT projects",
       kicker: "Students & Academia",
       title: "Custom & Ready College Projects + Consultation",
-      desc: "Practical final-year and capstone projects across Standalone Software or IoT/Embedded/SCADA/PLC — delivered with real mentoring.",
+      desc: "Practical final-year and capstone projects across Standalone Software, UI/UX, or IoT/Embedded/SCADA/PLC — delivered with real mentoring.",
       specs: [
         "Customized or ready-to-run Web, Desktop, Mobile & IoT projects",
-        "1-on-1 architecture consultation, code walkthroughs & debugging",
+        "1-on-1 architecture consultation, walkthroughs & debugging",
         "Deployment help, documentation guidance & viva/demo preparation"
       ]
     }

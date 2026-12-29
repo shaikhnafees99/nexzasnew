@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#03060c">
 
   <title>IoT, Embedded Systems, SCADA, PLC &amp; Machine Automation | Nexzas Intelligence</title>
   <meta name="description" content="End-to-end IoT, embedded systems, Web SCADA, PLC (OPC UA / Modbus TCP/RTU), and machine automation paired with Web, Desktop &amp; Mobile Apps (iOS/Android), WhatsApp alerts, and compliance PDF reports for International Clients.">
@@ -22,8 +23,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229">
 
   <script type="application/ld+json">
   {
@@ -50,6 +51,7 @@
   </script>
 </head>
 <body>
+  <div class="scroll-laser" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -62,7 +64,11 @@
         <a href="/services/ai-workflow-automation.html">AI Automation</a>
         <a href="/insights/">Insights</a>
       </nav>
-      <div class="header-actions band-dark" style="background:transparent;">
+      <div class="header-actions">
+        <button type="button" class="icon-btn motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Pause animations" title="Pause animations">
+          <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
         <a href="/#contact" class="btn btn-primary btn-sm header-cta">Pay After Phase 1</a>
         <button type="button" id="drawer-open" class="menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -81,6 +87,7 @@
         <li><a href="/">Home</a></li>
         <li><a href="/services/web-mobile-app-development.html">Web, Desktop &amp; Mobile Apps</a></li>
         <li><a href="/services/iot-machine-automation.html" aria-current="page">IoT, Embedded, SCADA &amp; PLC</a></li>
+        <li><a href="/services/ui-ux-digital-marketing.html">UI/UX &amp; Digital Marketing</a></li>
         <li><a href="/services/ai-workflow-automation.html">AI &amp; Workflow Automation</a></li>
         <li><a href="/insights/">Insights</a></li>
         <li><a href="/#contact">Contact</a></li>
@@ -97,7 +104,7 @@
         <p class="hero-lead">Connect industrial machines, embedded controllers, SCADA, and PLCs directly to modern Web dashboards, Desktop tools, and Mobile Apps (iOS/Android) — delivered under one roof with instant alerts and audit reports.</p>
         <div class="btn-group">
           <a href="/#contact" class="btn btn-primary">Start Phase 1 — Pay Later</a>
-          <a href="/insights/smart-machine-iot-roi-guide.html" class="btn btn-outline-dark">Read OEM IoT ROI Guide</a>
+          <a href="/insights/smart-machine-iot-roi-guide.html" class="btn btn-outline-light">Read OEM IoT ROI Guide</a>
         </div>
         <figure class="hero-figure">
           <img src="/assets/images/iot-machines.svg" alt="SCADA, PLC, and industrial sensors connected through cloud hub to live dashboard and WhatsApp alerts" width="800" height="450">
@@ -109,19 +116,19 @@
       <div class="container container-narrow prose">
         <h2>Embedded Systems &amp; Machine Automation Capabilities</h2>
         <div class="grid-2" style="margin:1.5rem 0;">
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>Embedded Systems &amp; Controller Interfacing</h3>
             <p>Embedded machine control bridging microcontrollers, industrial sensors, relays, and edge gateways with reliable communication, buffering, and remote diagnostics.</p>
           </div>
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>SCADA, PLC &amp; Machine Automation</h3>
             <p>Custom Web SCADA dashboards, alarm management, HMI data logging, and PLC interfacing across major industrial platforms for real-time control, interlocks, and shift reporting.</p>
           </div>
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>OEM "Smart Machine" Companion Apps</h3>
             <p>White-label Web, Desktop &amp; Mobile Apps (iOS/Android) for makers of packaging machines, water treatment plants, boilers, CNCs, textile machines, weighing scales, and chillers.</p>
           </div>
-          <div class="editorial-col">
+          <div class="editorial-col hud-panel hud-brackets hud-spot">
             <h3>Cold Storage, Solar &amp; Weighbridge</h3>
             <p>Real-time temperature, power, and serial/RS-232/485 telemetry with instant WhatsApp/SMS alerts, field-service apps, and GMP, HACCP &amp; pharma compliance PDF reports.</p>
           </div>
@@ -173,6 +180,6 @@
     </div>
   </footer>
   <script src="/config.js" defer></script>
-  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/app.js?v=20261229" defer></script>
 </body>
 </html>

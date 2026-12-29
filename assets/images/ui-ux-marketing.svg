@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="UI/UX Design Systems, SEO, and Digital Marketing Analytics HUD">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040b18"/>
+      <stop offset="55%" stop-color="#07162a"/>
+      <stop offset="100%" stop-color="#030710"/>
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient>
+    <linearGradient id="amberFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffaa00" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cyanFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="rgba(0,229,255,0.06)" stroke-width="1">
+    <path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+
+  <!-- Left HUD Frame: Wireframe / Design System Canvas -->
+  <g transform="translate(46 58)">
+    <polygon points="0,14 14,0 326,0 326,316 312,330 0,330" fill="rgba(10,20,38,0.88)" stroke="rgba(0,229,255,0.45)" stroke-width="1.5"/>
+    <path d="M298 0H326V28M0 302V330H28" fill="none" stroke="#00e5ff" stroke-width="2.5"/>
+    <text x="20" y="28" fill="#00e5ff" font-family="monospace" font-size="11" letter-spacing="2">UI / UX SYSTEM</text>
+    <circle cx="292" cy="24" r="4" fill="#22d39c">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Prototype blocks -->
+    <rect x="20" y="48" width="286" height="58" fill="rgba(0,229,255,0.08)" stroke="rgba(0,229,255,0.35)"/>
+    <rect x="34" y="64" width="128" height="10" fill="#eef6ff" opacity="0.88"/>
+    <rect x="34" y="82" width="180" height="6" fill="#9eb3cc" opacity="0.6"/>
+    <rect x="234" y="64" width="56" height="24" fill="#ffaa00"/>
+
+    <!-- Component tokens -->
+    <rect x="20" y="122" width="88" height="72" fill="rgba(0,229,255,0.06)" stroke="rgba(148,197,255,0.22)"/>
+    <rect x="119" y="122" width="88" height="72" fill="rgba(0,229,255,0.06)" stroke="rgba(148,197,255,0.22)"/>
+    <rect x="218" y="122" width="88" height="72" fill="rgba(255,170,0,0.09)" stroke="rgba(255,170,0,0.4)"/>
+    <circle cx="64" cy="148" r="12" fill="none" stroke="#00e5ff" stroke-width="2"/>
+    <rect x="145" y="138" width="36" height="20" fill="none" stroke="#22d39c" stroke-width="2"/>
+    <polygon points="262,135 276,160 248,160" fill="none" stroke="#ffaa00" stroke-width="2"/>
+    <text x="64" y="182" text-anchor="middle" fill="#9eb3cc" font-family="monospace" font-size="9">TOKENS</text>
+    <text x="163" y="182" text-anchor="middle" fill="#9eb3cc" font-family="monospace" font-size="9">FLOWS</text>
+    <text x="262" y="182" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="9">PROTOTYPE</text>
+
+    <!-- Swatch strip -->
+    <rect x="20" y="212" width="44" height="24" fill="#00e5ff"/>
+    <rect x="72" y="212" width="44" height="24" fill="#ffaa00"/>
+    <rect x="124" y="212" width="44" height="24" fill="#22d39c"/>
+    <rect x="176" y="212" width="44" height="24" fill="#183254"/>
+    <rect x="228" y="212" width="78" height="24" fill="rgba(255,255,255,0.07)" stroke="rgba(148,197,255,0.2)"/>
+    <text x="267" y="228" text-anchor="middle" fill="#eef6ff" font-family="monospace" font-size="9">GRID 12</text>
+
+    <!-- User Journey Wire -->
+    <path d="M36 278 H290" stroke="rgba(0,229,255,0.3)" stroke-width="2"/>
+    <circle cx="54" cy="278" r="6" fill="#00e5ff"/>
+    <circle cx="128" cy="278" r="6" fill="#00e5ff"/>
+    <circle cx="204" cy="278" r="6" fill="#22d39c"/>
+    <circle cx="276" cy="278" r="6" fill="#ffaa00"/>
+    <circle r="4" cy="278" fill="#ffffff" filter="url(#glow)">
+      <animate attributeName="cx" values="54;128;204;276;54" dur="5.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="54" y="302" text-anchor="middle" fill="#9eb3cc" font-family="monospace" font-size="8">WIRE</text>
+    <text x="128" y="302" text-anchor="middle" fill="#9eb3cc" font-family="monospace" font-size="8">UI</text>
+    <text x="204" y="302" text-anchor="middle" fill="#22d39c" font-family="monospace" font-size="8">TEST</text>
+    <text x="276" y="302" text-anchor="middle" fill="#ffaa00" font-family="monospace" font-size="8">SHIP</text>
+  </g>
+
+  <!-- Data bridge pulse -->
+  <path d="M372 222 H428" stroke="#00e5ff" stroke-width="2" stroke-dasharray="6 5">
+    <animate attributeName="stroke-dashoffset" values="22;0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Right HUD Frame: SEO & Digital Growth Telemetry -->
+  <g transform="translate(428 58)">
+    <polygon points="0,14 14,0 326,0 326,316 312,330 0,330" fill="rgba(10,20,38,0.88)" stroke="rgba(255,170,0,0.45)" stroke-width="1.5"/>
+    <path d="M298 0H326V28M0 302V330H28" fill="none" stroke="#ffaa00" stroke-width="2.5"/>
+    <text x="20" y="28" fill="#ffaa00" font-family="monospace" font-size="11" letter-spacing="2">GROWTH &amp; SEO HUD</text>
+
+    <!-- Metric Row -->
+    <rect x="20" y="48" width="90" height="54" fill="rgba(0,229,255,0.06)" stroke="rgba(0,229,255,0.28)"/>
+    <rect x="118" y="48" width="90" height="54" fill="rgba(34,211,156,0.08)" stroke="rgba(34,211,156,0.34)"/>
+    <rect x="216" y="48" width="90" height="54" fill="rgba(255,170,0,0.09)" stroke="rgba(255,170,0,0.36)"/>
+    <text x="30" y="66" fill="#9eb3cc" font-family="monospace" font-size="8">ORGANIC</text>
+    <text x="30" y="88" fill="#00e5ff" font-family="sans-serif" font-size="17" font-weight="700">+214%</text>
+    <text x="128" y="66" fill="#9eb3cc" font-family="monospace" font-size="8">CONVERSION</text>
+    <text x="128" y="88" fill="#22d39c" font-family="sans-serif" font-size="17" font-weight="700">4.8%</text>
+    <text x="226" y="66" fill="#9eb3cc" font-family="monospace" font-size="8">ROAS</text>
+    <text x="226" y="88" fill="#ffaa00" font-family="sans-serif" font-size="17" font-weight="700">5.2x</text>
+
+    <!-- Area Chart -->
+    <path d="M24 232 L74 218 L124 196 L174 176 L224 150 L274 134 L302 122 L302 246 L24 246 Z" fill="url(#cyanFill)"/>
+    <polyline points="24,232 74,218 124,196 174,176 224,150 274,134 302,122" fill="none" stroke="#00e5ff" stroke-width="2.5" filter="url(#glow)"/>
+    <path d="M24 240 L74 234 L124 216 L174 202 L224 188 L274 170 L302 158 L302 246 L24 246 Z" fill="url(#amberFill)"/>
+    <polyline points="24,240 74,234 124,216 174,202 224,188 274,170 302,158" fill="none" stroke="#ffaa00" stroke-width="2"/>
+    <circle cx="302" cy="122" r="5" fill="#00e5ff">
+      <animate attributeName="r" values="4;7;4" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Channel Bars -->
+    <g font-family="monospace" font-size="9" fill="#eef6ff">
+      <text x="20" y="274">SEO</text>
+      <rect x="66" y="266" width="210" height="8" fill="rgba(255,255,255,0.08)"/>
+      <rect x="66" y="266" width="184" height="8" fill="#00e5ff"/>
+      <text x="20" y="294">SOCIAL</text>
+      <rect x="66" y="286" width="210" height="8" fill="rgba(255,255,255,0.08)"/>
+      <rect x="66" y="286" width="152" height="8" fill="#22d39c"/>
+      <text x="20" y="314">ADS</text>
+      <rect x="66" y="306" width="210" height="8" fill="rgba(255,255,255,0.08)"/>
+      <rect x="66" y="306" width="166" height="8" fill="#ffaa00"/>
+    </g>
+  </g>
+</svg>
