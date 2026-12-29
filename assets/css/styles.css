@@ -1072,9 +1072,10 @@ section {
 .anchor-tile { padding: 1.9rem; border-color: var(--cyan-line); }
 .anchor-tile h3 { font-size: 1.2rem; text-transform: uppercase; margin-bottom: 1rem; color: var(--cyan); }
 .anchor-list { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.55rem; font-size: 0.9rem; color: var(--text-muted); }
-.anchor-list li { display: flex; gap: 0.55rem; }
-.anchor-list.yes li::before { content: "✓"; color: var(--emerald); font-weight: 700; }
-.anchor-list.sep li::before { content: "—"; color: var(--amber); font-weight: 700; }
+.anchor-list li { position: relative; padding-left: 1.35rem; line-height: 1.5; }
+.anchor-list li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+.anchor-list.yes li::before { content: "✓"; color: var(--emerald); }
+.anchor-list.sep li::before { content: "—"; color: var(--amber); }
 
 /* Insights & FAQ */
 .articles-grid { display: grid; gap: 1.5rem; }
