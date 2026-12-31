@@ -1,82 +1,36 @@
-# Nexzas Intelligence — `nexzasintelligence.com`
+# Nexzas Intelligence
 
-High-speed, SEO-first static website built for **GitHub Pages** with your custom domain **`nexzasintelligence.com`** (currently registered on Spaceship).
+Static site for [nexzasintelligence.com](https://nexzasintelligence.com/). The public site includes a homepage, six service pages, an insights hub with three guides, terms and privacy. The error page and the previous modernization guide URL are intentionally excluded from search.
 
-## Before Going Live — Quick Personalization
+## Build and preview
 
-Edit [`config.js`](./config.js):
-1. `whatsappNumber`: Add your WhatsApp Business number (digits only, e.g., `"919876543210"`).
-2. `formEndpoint` *(optional)*: Paste a free [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com) HTTPS URL to receive submissions directly in your inbox (GitHub Pages is static and does not run `email.php`). When left blank, the form still works via instant pre-filled **Email** and **WhatsApp** handoff buttons.
-3. `social`: Add your real LinkedIn, GitHub, YouTube, or X profile URLs.
-4. Set up domain email (`hello@nexzasintelligence.com`) using Zoho Mail Free, Cloudflare Email Routing (free forwarding to Gmail), or Spaceship Spacemail.
+Use Python 3.10 or newer. Run from the project root. The build creates or refreshes the generated `_site/` directory and validates links, routes, metadata, social previews, FAQ content and form configuration.
 
----
-
-## Step 1: Deploy to GitHub Pages
-
-Run these commands inside `/Users/interlinkmac/web/Nexzas/nexzasnew` (after creating an empty public GitHub repo, e.g., `nexzas-website`):
-
-```bash
-git init
-git add .
-git commit -m "Launch Nexzas Intelligence website"
-git branch -M main
-git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/nexzas-website.git
-git push -u origin main
+```sh
+python3 -m pip install beautifulsoup4==4.13.4 playwright
+python3 scripts/build.py
+python3 scripts/test_site.py
+python3 -m http.server 8095 --bind 127.0.0.1 --directory _site
 ```
 
-Then in your GitHub repository:
-1. Open **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-3. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
-4. GitHub automatically reads the included [`CNAME`](./CNAME) file (`nexzasintelligence.com`) and [`.nojekyll`](./.nojekyll) file.
+Open [the preview](http://127.0.0.1:8095/). The browser tests use installed Google Chrome and a temporary local server. They intercept external requests, including form submissions and city lookups. To use Playwright Chromium instead, install it with `python3 -m playwright install chromium` and set `CHROME_CHANNEL=chromium` when running the test.
 
----
+## Performance checks
 
-## Step 2: Connect `nexzasintelligence.com` in Spaceship DNS
+After building, run `python3 scripts/performance.py > performance.csv` with Google Chrome installed. The script records early paint and layout measurements with a cold cache and prints playback frame counts to stderr. Mobile uses 4 Mbps with 100 ms latency and 4× CPU throttling. Desktop uses 20 Mbps with 35 ms latency. Verify real devices and field performance after publishing.
 
-Your screenshot shows `nexzasintelligence.com` using Spaceship nameservers (`launch1.spaceship.net` and `launch2.spaceship.net`). Keep those nameservers, click **Advanced DNS** on the right panel in Spaceship, and add these exact records:
+Local Latin fonts come from Fontsource. Keep licenses alongside the WOFF2 files in `assets/fonts`. See [motion production](creative/IMPLEMENTATION.md) for video encoding.
 
-### Root domain `A` records (4 records)
-| Type | Host | Value | TTL |
-|---|---|---|---|
-| `A` | `@` | `185.199.108.153` | Automatic |
-| `A` | `@` | `185.199.109.153` | Automatic |
-| `A` | `@` | `185.199.110.153` | Automatic |
-| `A` | `@` | `185.199.111.153` | Automatic |
+## Editing
 
-### `www` redirect `CNAME` record
-| Type | Host | Value | TTL |
-|---|---|---|---|
-| `CNAME` | `www` | `<YOUR_GITHUB_USERNAME>.github.io` | Automatic |
+- Edit the source HTML. Keep sitemap dates and article modification dates aligned with substantive changes. Update visible FAQs and JSON-LD together. Run `python3 scripts/social_cards.py` after changing Open Graph titles, then rebuild.
+- Maintain shared contact settings and optional verified social URLs in `config.js`. Update static contact details, organization markup, `llms.txt` and the vCard together.
+- The inquiry form in `index.html` is the single source of its Formspree POST endpoint. Check native and enhanced delivery with an authorized inbox test after deployment. Keep any form recipient settings in Formspree.
+- Service links use `/?service=…#contact` and match the option’s `data-track`. Contact interactions dispatch a local `nexzas:contact` event with `event` and `topic` only. Events include `inquiry_sent`, `inquiry_unconfirmed`, `email_click` and `whatsapp_click`. There is no analytics destination by default.
+- The historical brief in `.github/SOW.md` records earlier decisions. Use the current pages for the latest content and business terms.
 
-*(Remove any conflicting parking `A` or `CNAME` records on `@` or `www`.)*
+## Publishing
 
-After DNS propagates (usually 10–30 minutes):
-1. Return to GitHub **Settings → Pages**.
-2. Wait until the DNS check turns green.
-3. Tick **Enforce HTTPS** for free automatic SSL.
+In GitHub Pages settings select **GitHub Actions** as the publishing source and retain the custom domain and HTTPS. The Pages workflow runs on pushes to main or manual dispatch. Only the checked `_site/` artifact is published. Publishing directly from the branch root can expose project files. A public repository remains publicly readable separately from Pages.
 
----
-
-## Step 3: SEO Launch Checklist (To Grow Audience Fast)
-
-1. **Google Search Console:** Verify `https://nexzasintelligence.com` (via DNS TXT record in Spaceship) and submit:
-   - `https://nexzasintelligence.com/sitemap.xml`
-2. **Bing Webmaster Tools:** Import directly from Google Search Console (also indexes for DuckDuckGo & AI search).
-3. **Google Business Profile:** Create one for **Nexzas Intelligence** (helps rank in India & local B2B searches).
-4. **Keep publishing in `/insights/`:** Add 1–2 short real demos/case breakdowns per month (and add each new URL to `sitemap.xml`).
-5. **Social sharing:** Share links freely on LinkedIn/WhatsApp — `og-image.png` (1200×630) is already wired into every page.
-
----
-
-## Included Pages & SEO Architecture
-
-- `/` — Main landing page (Live simulated telemetry card, Free Preview offer, Services, Interactive Architecture Pipeline, Global/India Pricing Toggle, FAQ + `FAQPage` JSON-LD)
-- `/services/iot-machine-automation.html` — IoT & Smart Machine OEM SEO landing page
-- `/services/web-mobile-app-development.html` — Flutter, Web & Desktop SEO landing page
-- `/services/ai-workflow-automation.html` — AI, ERP, Tally/WhatsApp & Legacy PHP/Java Rescue SEO landing page
-- `/insights/` — Engineering Insights hub + 3 pillar articles
-- `/privacy.html` & `/terms.html` — Trust & Free Preview scope policy pages
-- `/404.html` — Branded GitHub Pages 404 page
-- `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `favicon.svg`, `assets/images/og-image.png`
+After release, verify root and www redirects, the sitemap, a genuine 404, and that README.md, SOW.md and scripts are absent from the site. Confirm the Search Console property and sitemap. GitHub Pages uses an instant HTML redirect for the former article URL. If an HTTP redirect layer is available, use a permanent redirect for that URL and the two index.html aliases to their canonical destinations.

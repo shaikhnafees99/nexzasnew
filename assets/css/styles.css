@@ -1,3 +1,28 @@
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/assets/fonts/chakra-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/assets/fonts/chakra-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 /* ==========================================================================
    Nexzas Intelligence — Cinematic Sci-Fi Command-Center Design System
    Deep Void Obsidian · Arc Cyan HUD · Reactor Amber · Zero SaaS Template Soup
@@ -174,14 +199,6 @@ p { margin: 0 0 1em; color: var(--text-muted); }
     }
   }
 }
-
-/* Motion Pause Control (WCAG 2.2.2) */
-html.motion-paused * {
-  animation-play-state: paused !important;
-}
-.motion-toggle .icon-play { display: none; }
-html.motion-paused .motion-toggle .icon-pause { display: none; }
-html.motion-paused .motion-toggle .icon-play { display: block; }
 
 /* Containers & Sections */
 .container {
@@ -501,7 +518,7 @@ section {
 @property --drawer-backdrop { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 /* ==========================================================================
-   CINEMATIC SCI-FI HERO — Perspective Grid + Constellation + Orbital Rings
+   Hero and perspective grid
    ========================================================================== */
 .hero {
   position: relative;
@@ -511,17 +528,24 @@ section {
   background: radial-gradient(ellipse 90% 65% at 50% 10%, rgba(0, 140, 200, 0.16), rgba(3, 6, 12, 0.96) 72%);
 }
 
-/* 3D Animated Perspective Horizon Grid */
+/* Keep the grid texture fixed on its own layer while moving by exactly one tile. */
+.hero-floor::before {
+  content: "";
+  position: absolute;
+  inset: -48px 0 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.16) 1px, transparent 1px);
+  background-size: 64px 48px;
+}
+
 .hero-floor {
   position: absolute;
   left: -30%;
   right: -30%;
   bottom: -140px;
   height: 360px;
-  background-image:
-    linear-gradient(to right, rgba(0, 229, 255, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 229, 255, 0.16) 1px, transparent 1px);
-  background-size: 64px 48px;
+  overflow: hidden;
   transform: perspective(520px) rotateX(68deg);
   mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 85%);
   -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 85%);
@@ -530,60 +554,13 @@ section {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-floor {
+  .hero-floor::before {
     animation: grid-travel 7s linear infinite;
   }
   @keyframes grid-travel {
-    from { background-position: 0 0; }
-    to { background-position: 0 48px; }
+    from { transform: translateY(0); }
+    to { transform: translateY(48px); }
   }
-}
-
-.hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Orbital Holographic Rings behind Console */
-.orbital-rings {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 540px;
-  height: 540px;
-  translate: -50% -50%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.42;
-}
-
-.ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px dashed rgba(0, 229, 255, 0.35);
-}
-.ring-2 {
-  inset: 42px;
-  border: 1px solid rgba(255, 170, 0, 0.25);
-  border-left-color: transparent;
-  border-right-color: transparent;
-}
-.ring-3 {
-  inset: 88px;
-  border: 1px dashed rgba(0, 229, 255, 0.24);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ring-1 { animation: spin-cw 36s linear infinite; }
-  .ring-2 { animation: spin-ccw 24s linear infinite; }
-  .ring-3 { animation: spin-cw 18s linear infinite; }
-  @keyframes spin-cw { to { rotate: 360deg; } }
-  @keyframes spin-ccw { to { rotate: -360deg; } }
 }
 
 .hero > .container { position: relative; z-index: 2; }
@@ -705,10 +682,6 @@ section {
 }
 
 /* Interactive Command Console (3 Tabs: SCADA/PLC · Business App · UI/UX & Growth) */
-.console-stage {
-  position: relative;
-}
-
 .showcase-wrap {
   position: relative;
   z-index: 2;
@@ -740,7 +713,7 @@ section {
   transition: all 0.18s ease;
 }
 .showcase-tab:hover { color: #fff; border-color: var(--cyan-line); }
-.showcase-tab[aria-selected="true"] {
+.showcase-tab[aria-pressed="true"] {
   background: var(--cyan-dim);
   color: var(--cyan);
   border-color: var(--cyan);
@@ -891,10 +864,11 @@ section {
 
 @media (prefers-reduced-motion: no-preference) {
   .eco-marquee { animation: marquee-run 34s linear infinite; }
-  .hero-eco-bar:hover .eco-marquee { animation-play-state: paused; }
+  .hero.is-offscreen :is(.eco-marquee, .live-dot),
+  .hero.is-offscreen .hero-floor::before { animation-play-state: paused; }
   @keyframes marquee-run {
     from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    to { transform: translateX(calc(-50% - 1.3rem)); }
   }
 }
 
@@ -915,48 +889,6 @@ section {
   color: var(--cyan);
   font-family: var(--font-mono);
 }
-
-/* ==========================================================================
-   Three Core Pillars (Standalone · Machines · UI/UX & Digital Marketing)
-   ========================================================================== */
-.pillars-grid {
-  display: grid;
-  gap: 1.5rem;
-}
-@media (min-width: 900px) {
-  .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-.pillar-card {
-  padding: 1.8rem 1.65rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.pillar-num {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  color: var(--cyan);
-}
-.pillar-card.amber-accent .pillar-num { color: var(--amber); }
-
-.pillar-card h3 { font-size: 1.38rem; margin: 0; text-transform: uppercase; }
-.pillar-card p { font-size: 0.94rem; margin: 0; }
-
-.clean-list { list-style: none; padding: 0; margin: 0.25rem 0 0.65rem; display: grid; }
-.clean-list li {
-  padding-block: 0.54rem;
-  border-bottom: 1px solid rgba(148, 197, 255, 0.1);
-  font-size: 0.89rem;
-  color: var(--text);
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-.clean-list li::after { content: "▸"; color: var(--cyan); flex-shrink: 0; }
-.pillar-card.amber-accent .clean-list li::after { color: var(--amber); }
 
 /* ==========================================================================
    Interactive [+] Split-Pane Holographic Explorer
@@ -1133,12 +1065,12 @@ section {
 
 .wa-inline-btn {
   display: inline-flex; align-items: center; gap: 0.42rem;
-  background: #1ea952; color: #ffffff !important; border: 1px solid #1ea952;
+  background: #117238; color: #ffffff !important; border: 1px solid #117238;
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
   padding: 0.44rem 0.78rem; text-decoration: none; white-space: nowrap;
   clip-path: polygon(0 5px, 5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
 }
-.wa-inline-btn:hover { background: #188c43; text-shadow: none; }
+.wa-inline-btn:hover { background: #095c2b; text-shadow: none; }
 
 .contact-quick-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.3rem; }
 .btn-save {
@@ -1223,12 +1155,12 @@ section {
 .wa-float {
   position: fixed; right: 20px; bottom: 20px; z-index: 95;
   width: 56px; height: 56px; border-radius: 50%;
-  background: #1ea952; color: #ffffff !important;
+  background: #117238; color: #ffffff !important;
   display: inline-flex; align-items: center; justify-content: center;
   box-shadow: 0 0 0 2px rgba(30, 169, 82, 0.35), 0 12px 30px rgba(0, 0, 0, 0.65);
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
-.wa-float:hover { background: #188c43; transform: translateY(-2px) scale(1.06); text-shadow: none; }
+.wa-float:hover { background: #095c2b; transform: translateY(-2px) scale(1.06); text-shadow: none; }
 .wa-float svg { width: 28px; height: 28px; fill: currentColor; }
 
 /* Subpages / Prose */
@@ -1320,3 +1252,42 @@ tr:last-child td { border-bottom: 0; }
 }
 .js-reveal-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(20px); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Allow long addresses and controls to shrink inside narrow grid columns. */
+.contact-layout > *, .contact-meta-row > *, .form-grid > *, .field, .phone-row > * { min-width: 0; }
+.contact-meta-row a, .drawer-foot a, .prose, .form-result { overflow-wrap: anywhere; }
+.table-wrap:focus-visible, .showcase-tab:focus-visible, .wa-inline-btn:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: -3px;
+}
+#billing-note { margin: 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  .showcase-tab { padding: 0.48rem 0.5rem; font-size: 0.64rem; }
+  .contact-form-panel { padding-inline: 1rem; }
+  .hero h1 { overflow-wrap: anywhere; }
+}
+
+.basic-contact, html:not(.drawer-ready) .menu-trigger { display: none; }
+@media (max-width: 979px) {
+  html:not(.drawer-ready) .basic-contact { display: inline-flex; }
+}
+.combo-field:has(input:user-invalid) .error-msg,
+.combo-field:has(.user-invalid-fallback) .error-msg { display: block; }
+#billing-note { font-size: 0.9rem; color: var(--text-muted); }
+.hero-ticker-row { min-height: 2.8em; }
+@media (max-width: 460px) {
+  .hero-ticker-row { flex-wrap: nowrap; min-height: 3.3em; }
+  .hero-ticker-row > :first-child { white-space: nowrap; }
+}
+@media (min-width: 980px) and (max-width: 1140px) {
+  .desktop-nav { gap: 0.9rem; }
+  .desktop-nav a { font-size: 0.72rem; }
+}
+
+/* Keep mobile controls out of the reading and form area. */
+.header-actions .wa-float { position: static; width: 40px; height: 40px; box-shadow: none; }
+.header-actions .wa-float svg { width: 22px; height: 22px; }
+@media (max-width: 360px) {
+  .header-inner { gap: 0.4rem; }
+  .header-actions { gap: 0.35rem; }
+}

@@ -1,0 +1,90 @@
+/* Obsidian studio. Keep the video edge clear of the hero copy. */
+.hero { background: radial-gradient(ellipse at 70% 46%, #07141d, #03060c 72%); }
+.hero-floor { opacity: .24; }
+.emblem {
+  display: block;
+  width: min(100%, 600px);
+  height: auto;
+  margin-inline: auto;
+  mask-image: radial-gradient(ellipse closest-side, black 78%, transparent 102%);
+}
+.modules {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: clamp(.65rem,1.2vw,1.15rem);
+}
+.module {
+  position: relative;
+  min-width: 0;
+  background: #03060c;
+  border: 1px solid #203445;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.module:is(:hover,:focus-within) { border-color: var(--cyan); }
+.module-index {
+  position: absolute;
+  z-index: 1;
+  inset: 1rem auto auto 1.1rem;
+  font: 600 .8rem var(--font-mono);
+  letter-spacing: .12em;
+  color: var(--amber);
+  pointer-events: none;
+}
+.module-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  pointer-events: none;
+}
+.module h3 { font-size: clamp(1.05rem,1.42vw,1.3rem); margin: 0 1rem .55rem; }
+.module h3 a { display: block; min-height: 44px; color: white; overflow-wrap: anywhere; }
+.module h3 a span, .module h3 a:hover { color: var(--cyan); }
+.module p { margin: 0 1rem 1.25rem; font-size: .88rem; line-height: 1.5; }
+.module-hero, .demo-intro {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(2rem,5vw,4.5rem);
+}
+.module-hero .module-art {
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1.04;
+  margin-inline: auto;
+  object-fit: cover;
+  mask-image: radial-gradient(ellipse 66% 64%, black 66%, transparent 100%);
+}
+.stage-visual { aspect-ratio: 1.52; background: #03060c; }
+.stage-visual img { object-fit: contain; mask-image: radial-gradient(ellipse 44% 66%,black 60%,transparent); }
+.demo-intro { margin-bottom: 3rem; }
+.demo-intro .section-head { margin-bottom: 0; }
+.demo-intro .showcase-wrap { min-width: 0; grid-template-columns: minmax(0,1fr); }
+@media (max-width: 1000px) {
+  .modules { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .demo-intro { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 979px) {
+  .hero-grid { gap: .75rem; padding-bottom: 1rem; }
+  .emblem { width: min(100%, 440px); }
+}
+@media (max-width: 760px) {
+  .module-hero { grid-template-columns: minmax(0,1fr); }
+  .module-hero .module-art { max-width: 380px; }
+  .modules { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .module h3 { margin-inline: .75rem; }
+  .module p { margin-inline: .75rem; font-size: .83rem; }
+  .module-index { inset: .75rem auto auto .75rem; }
+}
+
+.module h3 { text-wrap: balance; }
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .modules { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .module { grid-column: span 2; }
+  .module:nth-child(4) { grid-column: 2/span 2; }
+}
+@media (max-width: 760px) {
+  .module:last-child { grid-column: 1/-1; width: calc((100% - .65rem)/2); justify-self: center; }
+}

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Nexzas Intelligence — Sci-Fi Command-Center Progressive Enhancement
-   Constellation HUD · Orbital Ticker · 3-Tab Console · 6-Track Explorer
-   Searchable Worldwide Country & City · WCAG Motion Pause/Play
+   Service ticker · 3-Tab Console · 6-Track Explorer
+   Searchable Worldwide Country & City
    ========================================================================== */
 (() => {
   "use strict";
@@ -10,14 +10,10 @@
     brandName: "Nexzas Intelligence",
     email: "nexzasintelligence@gmail.com",
     whatsappNumber: "",
-    whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to start Phase 1 (Pay Later).",
-    formEndpoint: ""
+    whatsappDefaultMessage: "Hi Nexzas Intelligence, I'd like to discuss a project."
   };
 
   const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isMotionPaused = () =>
-    document.documentElement.classList.contains("motion-paused") || prefersReduced();
-
   /* 0. Helper: strict HTML escaping for user-entered strings */
   const escapeHtml = (str) =>
     String(str).replace(/[&<>"']/g, (ch) => ({
@@ -27,29 +23,6 @@
       '"': "&quot;",
       "'": "&#39;"
     }[ch]));
-
-  /* 0a. WCAG 2.2.2 Motion Pause/Play Control */
-  const motionBtns = document.querySelectorAll("[data-motion-toggle]");
-  const syncMotionButtons = (paused) => {
-    document.documentElement.classList.toggle("motion-paused", paused);
-    motionBtns.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(paused));
-      btn.setAttribute("aria-label", paused ? "Resume animations" : "Pause animations");
-      btn.title = paused ? "Resume animations" : "Pause animations";
-    });
-  };
-  if (motionBtns.length) {
-    let saved = null;
-    try { saved = localStorage.getItem("nexzas_motion_paused"); } catch (_) {}
-    if (saved === "1") syncMotionButtons(true);
-    motionBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const next = !document.documentElement.classList.contains("motion-paused");
-        syncMotionButtons(next);
-        try { localStorage.setItem("nexzas_motion_paused", next ? "1" : "0"); } catch (_) {}
-      });
-    });
-  }
 
   /* 0b. Scroll Laser Progress Fallback (when animation-timeline: scroll() unavailable) */
   const laser = document.querySelector(".scroll-laser");
@@ -63,96 +36,50 @@
     updateLaser();
   }
 
-  /* 0c. Hero Holographic Constellation Canvas (auto-pauses offscreen/hidden/paused) */
-  const heroCanvas = document.getElementById("hero-canvas");
-  if (heroCanvas) {
-    const ctx = heroCanvas.getContext("2d");
-    const heroSection = heroCanvas.closest(".hero");
-    let nodes = [];
-    let rafId = null;
-    let inView = true;
-    let width = 0;
-    let height = 0;
-
-    const initNodes = () => {
-      const rect = heroCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(rect.width, 320);
-      height = Math.max(rect.height, 320);
-      heroCanvas.width = Math.round(width * dpr);
-      heroCanvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = width < 700 ? 24 : 46;
-      nodes = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.34,
-        r: Math.random() * 1.8 + 1,
-        amber: i % 6 === 0
-      }));
+  // Reserve the poster space in HTML. Fetch card movies just before they enter view.
+  const videos = document.querySelectorAll("video[autoplay]");
+  const hero = document.querySelector(".hero");
+  if (videos.length) {
+    const attach = video => {
+      if (video.dataset.src && !video.hasAttribute("src")) video.src = video.dataset.src;
     };
-
-    const drawFrame = () => {
-      ctx.clearRect(0, 0, width, height);
-      const maxDist = width < 700 ? 95 : 138;
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        if (!isMotionPaused()) {
-          a.x += a.vx;
-          a.y += a.vy;
-          if (a.x < 0 || a.x > width) a.vx *= -1;
-          if (a.y < 0 || a.y > height) a.vy *= -1;
+    if ("IntersectionObserver" in window) {
+      const onscreen = new Set();
+      const sync = video => {
+        if (!onscreen.has(video) || document.hidden) {
+          video.pause();
+          return;
         }
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = a.amber ? "rgba(255, 170, 0, 0.72)" : "rgba(0, 229, 255, 0.72)";
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d = Math.hypot(dx, dy);
-          if (d < maxDist) {
-            const alpha = (1 - d / maxDist) * 0.24;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle =
-              a.amber || b.amber
-                ? `rgba(255, 170, 0, ${alpha.toFixed(3)})`
-                : `rgba(0, 229, 255, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
+        attach(video);
+        video.play().catch(() => {}); // Leave the poster if the browser disallows playback.
+      };
+      const warm = new IntersectionObserver(entries => {
+        for (const {target, isIntersecting} of entries) {
+          if (!isIntersecting) continue;
+          attach(target);
+          warm.unobserve(target);
+        }
+      }, { rootMargin: "180px 0px" });
+      const playback = new IntersectionObserver(entries => {
+        for (const {target, isIntersecting} of entries) {
+          if (target === hero) {
+            target.classList.toggle("is-offscreen", !isIntersecting);
+            continue;
           }
+          if (isIntersecting) onscreen.add(target);
+          else onscreen.delete(target);
+          sync(target);
         }
-      }
-      if (inView && !document.hidden) {
-        rafId = requestAnimationFrame(drawFrame);
-      } else {
-        rafId = null;
-      }
-    };
-
-    initNodes();
-    drawFrame();
-
-    window.addEventListener("resize", () => {
-      initNodes();
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && inView && !rafId) rafId = requestAnimationFrame(drawFrame);
-    });
-    if ("IntersectionObserver" in window && heroSection) {
-      new IntersectionObserver(
-        (entries) => {
-          inView = Boolean(entries[0]?.isIntersecting);
-          if (inView && !document.hidden && !rafId) rafId = requestAnimationFrame(drawFrame);
-        },
-        { threshold: 0.02 }
-      ).observe(heroSection);
+      });
+      if (hero) playback.observe(hero);
+      videos.forEach(video => {
+        if (video.dataset.src) warm.observe(video);
+        playback.observe(video);
+      });
+      document.addEventListener("visibilitychange", () => onscreen.forEach(sync));
+      window.addEventListener("pageshow", () => onscreen.forEach(sync));
+    } else {
+      videos.forEach(attach);
     }
   }
 
@@ -166,11 +93,11 @@
       "Digital Marketing & SEO",
       "IoT, Embedded & Machine Automation",
       "SCADA, PLC & Factory Control",
-      "College Projects & Consultation"
+      "Student mentoring"
     ];
     let tickerIdx = 0;
     setInterval(() => {
-      if (isMotionPaused() || document.hidden) return;
+      if (prefersReduced() || document.hidden || hero?.classList.contains("is-offscreen")) return;
       heroTicker.classList.add("is-swapping");
       setTimeout(() => {
         tickerIdx = (tickerIdx + 1) % disciplines.length;
@@ -181,9 +108,9 @@
   }
 
   /* 0e. Magnetic Spotlight Hover Tracking & Subtle 3D Tilt */
-  document.querySelectorAll(".hud-spot").forEach((card) => {
+  if (matchMedia("(pointer: fine)").matches) document.querySelectorAll(".hud-spot").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
-      if (isMotionPaused()) return;
+      if (prefersReduced()) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
       card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
@@ -193,7 +120,7 @@
   const deviceFrame = document.querySelector(".device-frame");
   if (deviceFrame && window.matchMedia("(pointer: fine)").matches) {
     deviceFrame.addEventListener("pointermove", (e) => {
-      if (isMotionPaused()) return;
+      if (prefersReduced()) return;
       const r = deviceFrame.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
@@ -214,16 +141,32 @@
     if (el.hasAttribute("data-email-text")) el.textContent = cfg.email;
   });
 
-  document.querySelectorAll("[data-whatsapp-link]").forEach((el) => {
-    if (cfg.whatsappNumber) {
-      const msg = encodeURIComponent(cfg.whatsappDefaultMessage);
-      el.href = `https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${msg}`;
-      el.target = "_blank";
-      el.rel = "noopener noreferrer";
-    }
-  });
+  const service = document.getElementById("inq-service");
+  const track = new URLSearchParams(location.search).get("service") || document.body.dataset.service;
+  if (service && track) {
+    const match = Array.from(service.options).find(option => option.dataset.track === track);
+    if (match) match.selected = true;
+  }
 
-  // Floating WhatsApp quick-chat icon (shown on every page)
+  const updateContact = () => {
+    const topic = service?.value || document.body.dataset.topic;
+    const message = topic ? "Hi Nexzas Intelligence, I'd like to discuss " + topic + "." : cfg.whatsappDefaultMessage;
+    const policy = document.getElementById("billing-note");
+    if (policy) {
+      const selected = service.selectedOptions[0]?.dataset.track;
+      policy.textContent = selected === "design"
+        ? "Design is quoted separately. Marketing is billed upfront or monthly."
+        : ["web", "machines", "iot", "scada", "ai"].includes(selected)
+          ? "Eligible software and automation projects can be reviewed on staging before payment. We confirm scope and price first."
+          : "We confirm scope and billing before work begins. Pay later applies only to eligible software and automation builds.";
+    }
+    if (cfg.whatsappNumber) {
+      document.querySelectorAll("[data-whatsapp-link], .wa-float").forEach(el => {
+        el.href = "https://wa.me/" + cfg.whatsappNumber.replace(/\D/g, "") + "?text=" + encodeURIComponent(message);
+      });
+    }
+  };
+
   if (cfg.whatsappNumber && !document.querySelector(".wa-float")) {
     const waFloat = document.createElement("a");
     waFloat.className = "wa-float";
@@ -233,10 +176,42 @@
     waFloat.setAttribute("aria-label", "Chat on WhatsApp with Nexzas Intelligence");
     waFloat.title = "Chat on WhatsApp";
     waFloat.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.88 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>`;
-    document.body.appendChild(waFloat);
+    const header = document.querySelector(".header-actions");
+    const compact = matchMedia("(max-width: 979px)");
+    const placeWhatsApp = () => {
+      if (header && compact.matches) header.prepend(waFloat);
+      else document.body.append(waFloat);
+    };
+    placeWhatsApp();
+    compact.addEventListener?.("change", placeWhatsApp);
   }
 
-  /* 2. Mobile Navigation Drawer (<dialog> + scroll snap) */
+  updateContact();
+  service?.addEventListener("change", updateContact);
+  window.addEventListener("pageshow", updateContact);
+
+  // Expose only fixed event names and service identifiers to optional site listeners.
+  const signalContact = (event) => {
+    const topic = service?.selectedOptions[0]?.dataset.track || document.body.dataset.service || "general";
+    document.dispatchEvent(new CustomEvent("nexzas:contact", { detail: { event, topic } }));
+  };
+  document.addEventListener("click", e => {
+    if (e.target.closest('a[href^="mailto:"]')) signalContact("email_click");
+    if (e.target.closest('a[href^="https://wa.me/"]')) signalContact("whatsapp_click");
+  });
+  for (const [name, url] of Object.entries(cfg.social || {})) {
+    if (!url.startsWith("https://")) continue;
+    const list = document.querySelector(".footer-grid > div:last-child ul");
+    if (!list) continue;
+    const link = document.createElement("a");
+    link.textContent = { linkedin: "LinkedIn", github: "GitHub", youtube: "YouTube", x: "X" }[name] || name;
+    link.href = url;
+    const row = document.createElement("li");
+    row.append(link);
+    list.append(row);
+  }
+
+  /* 2. Mobile navigation */
   const drawer = document.getElementById("nav-drawer");
   const openBtn = document.getElementById("drawer-open");
   const closeBtn = document.getElementById("drawer-close");
@@ -282,6 +257,7 @@
     ).observe(sheet);
 
     openBtn.addEventListener("click", openDrawer);
+    document.documentElement.classList.add("drawer-ready");
     closeBtn?.addEventListener("click", closeDrawer);
     drawer.addEventListener("click", (e) => { if (!sheet.contains(e.target)) closeDrawer(); });
     drawer.addEventListener("cancel", (e) => {
@@ -317,7 +293,7 @@
   const HERO_VIEWS = {
     scada: {
       title: "nexzas-ops // plant-scada-hud",
-      status: "● OPC UA · CONNECTED",
+      status: "● SAMPLE DATA",
       kpis: [
         { label: "Cold Room #2", val: "4.1 °C", sub: "Within range", warn: false },
         { label: "Line 03 OEE", val: "94.2%", sub: "+3.1% vs shift", warn: false },
@@ -330,11 +306,11 @@
         ["Utility Compressor", "Delta / RS-485", "Service Due", true]
       ],
       strip: "Threshold alerts dispatch instantly to Web, Mobile (iOS/Android) & WhatsApp.",
-      simLabel: "Test Alert"
+      simLabel: "Simulate alert"
     },
     business: {
       title: "nexzas-portal // ops-suite",
-      status: "● SYNCED · LIVE",
+      status: "● SAMPLE DATA",
       kpis: [
         { label: "Open Orders", val: "128", sub: "19 due today", warn: false },
         { label: "On-Time Rate", val: "97.8%", sub: "Last 30 days", warn: false },
@@ -351,7 +327,7 @@
     },
     growth: {
       title: "nexzas-growth // uiux-seo-hud",
-      status: "● CAMPAIGNS · ACTIVE",
+      status: "● SAMPLE DATA",
       kpis: [
         { label: "Organic Reach", val: "+214%", sub: "Technical SEO", warn: false },
         { label: "Conv. Rate", val: "4.8%", sub: "UI/UX redesign", warn: false },
@@ -363,8 +339,8 @@
         ["Search & Content SEO", "Global Rankings", "Climbing", false],
         ["Performance & Social", "Lead Generation", "Optimizing", true]
       ],
-      strip: "High-converting UI/UX design paired with SEO, social media & performance marketing.",
-      simLabel: "Boost Signal"
+      strip: "Compare visits, inquiries and conversion rates by channel.",
+      simLabel: "Simulate campaign"
     }
   };
 
@@ -398,7 +374,7 @@
   if (heroTabs.length) {
     heroTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        heroTabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+        heroTabs.forEach((t) => t.setAttribute("aria-pressed", t === tab ? "true" : "false"));
         renderHeroDevice(tab.dataset.view);
       });
     });
@@ -407,7 +383,7 @@
       alertOn = !alertOn;
       if (activeView === "scada") {
         if (alertOn) {
-          stripText.textContent = "WhatsApp Alert Dispatched: Cold Room #2 hit 8.2 °C — supervisor notified.";
+          stripText.textContent = "Example alert • Cold room 2 reached 8.2 °C. No message was sent.";
           simBtn.textContent = "Reset";
           const first = kpiWrap.querySelector(".ui-kpi");
           if (first) {
@@ -427,12 +403,12 @@
         }
       } else {
         if (alertOn) {
-          stripText.textContent = "Campaign Signal: +38 qualified leads captured via redesigned funnel & SEO landing pages.";
+          stripText.textContent = "Example campaign • 38 inquiries from the new landing page.";
           simBtn.textContent = "Reset";
           const second = kpiWrap.querySelectorAll(".ui-kpi")[1];
           if (second) {
             second.querySelector("strong").textContent = "6.1%";
-            second.querySelector("span").textContent = "Live lift";
+            second.querySelector("span").textContent = "Sample lift";
           }
         } else {
           renderHeroDevice("growth");
@@ -452,8 +428,8 @@
 
   const EXP_DATA = {
     apps: {
-      img: "/assets/images/web-mobile-apps.svg",
-      alt: "Standalone Web, Desktop, and Mobile App showcase",
+      img: "/assets/images/software.webp",
+      alt: "Glass laptop, phone and monitor with illuminated interfaces",
       kicker: "Track 01 · IT & Standalone Software",
       title: "Web, Desktop & Mobile Apps (iOS/Android)",
       desc: "Clean, scalable business software delivered without hardware dependencies — ready to grow from Phase 1 into enterprise production.",
@@ -464,8 +440,8 @@
       ]
     },
     iot: {
-      img: "/assets/images/iot-machines.svg",
-      alt: "IoT, Embedded, and Machine Automation architecture",
+      img: "/assets/images/industrial.webp",
+      alt: "Glass controller core with gears and sensor connections",
       kicker: "Track 02 · Software + Machines",
       title: "IoT, Embedded & Machine Automation",
       desc: "Connect OEM equipment, sensors, and embedded controllers directly to live cloud dashboards, companion apps, and automated control logic.",
@@ -476,8 +452,8 @@
       ]
     },
     scada: {
-      img: "/assets/images/iot-machines.svg",
-      alt: "Web SCADA and PLC monitoring dashboard flow",
+      img: "/assets/images/industrial.webp",
+      alt: "Glass controller core with gears and sensor connections",
       kicker: "Track 02 · Industrial Control",
       title: "Web SCADA & PLC Integration",
       desc: "Modern operator dashboards, alarm management, and shift logging across 10 major PLC and industrial automation ecosystems.",
@@ -488,8 +464,8 @@
       ]
     },
     uiux: {
-      img: "/assets/images/ui-ux-marketing.svg",
-      alt: "UI/UX Design Systems, SEO, and Digital Marketing Analytics HUD",
+      img: "/assets/images/design.webp",
+      alt: "Floating design panels and a polished growth arrow",
       kicker: "Track 03 · UI/UX Design & Digital Marketing",
       title: "UI/UX Design, Branding & Digital Marketing",
       desc: "Futuristic, conversion-first interfaces paired with technical SEO, social media campaigns, and measurable performance marketing.",
@@ -500,25 +476,25 @@
       ]
     },
     ai: {
-      img: "/assets/images/ai-automation.svg",
-      alt: "AI workflow automation and legacy modernization pipeline",
+      img: "/assets/images/automation.webp",
+      alt: "A neural core organizing scattered blocks into a grid",
       kicker: "Automation & Upgrade",
       title: "AI Automation & Legacy Modernization",
-      desc: "Eliminate manual spreadsheets, connect ERP/accounting systems, and upgrade aging software module by module with zero downtime.",
+      desc: "Eliminate manual spreadsheets, connect ERP/accounting systems, and upgrade aging software module by module with staged testing.",
       specs: [
-        "Automated shift digests & compliance reports on WhatsApp/Email",
+        "Automated shift digests & incident reports on WhatsApp/Email",
         "Document extraction, anomaly alerts & AI-assisted workflows",
-        "Zero-downtime API bridges, security hardening & AMC support"
+        "API bridges, security hardening & AMC support"
       ]
     },
     students: {
-      img: "/assets/images/web-mobile-apps.svg",
-      alt: "Custom and ready college software and IoT projects",
+      img: "/assets/images/students.webp",
+      alt: "Graduation cap surrounded by miniature engineering projects",
       kicker: "Students & Academia",
-      title: "Custom & Ready College Projects + Consultation",
-      desc: "Practical final-year and capstone projects across Standalone Software, UI/UX, or IoT/Embedded/SCADA/PLC — delivered with real mentoring.",
+      title: "College project mentoring",
+      desc: "Work with a mentor to plan, debug and explain your own software or electronics project.",
       specs: [
-        "Customized or ready-to-run Web, Desktop, Mobile & IoT projects",
+        "Guided exercises for Web, Desktop, Mobile & IoT projects",
         "1-on-1 architecture consultation, walkthroughs & debugging",
         "Deployment help, documentation guidance & viva/demo preparation"
       ]
@@ -576,6 +552,7 @@
       list.hidden = true;
       root.classList.remove("is-open");
       input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
       activeIndex = -1;
     };
 
@@ -583,6 +560,7 @@
       const opts = list.querySelectorAll(".combo-option");
       opts.forEach((o, i) => o.classList.toggle("is-active", i === idx));
       if (idx >= 0 && opts[idx]) {
+        input.setAttribute("aria-activedescendant", opts[idx].id);
         opts[idx].scrollIntoView({ block: "nearest" });
       }
       activeIndex = idx;
@@ -605,16 +583,18 @@
         matches = starts.concat(contains).slice(0, 80);
       }
       currentMatches = matches;
+      input.removeAttribute("aria-activedescendant");
       activeIndex = -1;
 
       if (!matches.length) {
-        list.innerHTML = `<li class="combo-empty">${items.length ? "No exact match — you can keep what you typed" : emptyText}</li>`;
+        list.innerHTML = `<li class="combo-empty" role="option" aria-disabled="true">${items.length ? "No exact match — you can keep what you typed" : emptyText}</li>`;
       } else {
         const frag = document.createDocumentFragment();
         matches.forEach((val, idx) => {
           const li = document.createElement("li");
           li.className = "combo-option";
           li.setAttribute("role", "option");
+          li.id = listId + "-" + idx;
           li.dataset.idx = String(idx);
           li.textContent = val;
           li.addEventListener("mousedown", (e) => {
@@ -726,7 +706,7 @@
       cityCombo?.syncClearBtn?.();
     }
     if (!country) {
-      if (cityHint) cityHint.textContent = "Select a country first";
+      if (cityHint) cityHint.textContent = "Type a city or choose a country for suggestions";
       return;
     }
     if (cityCache.has(country)) {
@@ -742,6 +722,7 @@
     try {
       const res = await fetch("https://countriesnow.space/api/v0.1/countries/cities", {
         method: "POST",
+        signal: AbortSignal.timeout(8000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ country })
       });
@@ -772,21 +753,8 @@
     inputId: "inq-country",
     listId: "country-listbox",
     getItems: () => countryList,
-    onSelect: (val) => {
-      applyDialCode(val);
-      loadCitiesForCountry(val);
-    },
-    onClear: () => {
-      selectedCountry = "";
-      currentCities = [];
-      applyDialCode("");
-      if (cityInputEl) {
-      cityInputEl.value = "";
-      cityCombo?.syncClearBtn?.();
-    }
-      if (cityHint) cityHint.textContent = "Select a country first";
-      cityCombo?.syncClearBtn?.();
-    },
+    // Choosing a suggestion dispatches input, just like typing a country.
+    onClear: () => changeCountry(""),
     emptyText: "No countries available"
   });
 
@@ -798,14 +766,14 @@
     emptyText: "Select a country above to load its cities"
   });
 
-  // Also apply dial code if user types an exact country name manually
-  const countryInputEl = document.getElementById("inq-country");
-  countryInputEl?.addEventListener("input", () => {
-    const typed = countryInputEl.value.trim().toLowerCase();
-    const exact = countryList.find((c) => c.toLowerCase() === typed);
-    if (exact) applyDialCode(exact);
-    else if (!typed) applyDialCode("");
-  });
+  function changeCountry(value) {
+    const country = countryList.find(c => c.toLowerCase() === value.trim().toLowerCase()) || "";
+    if (country !== selectedCountry || !value) {
+      applyDialCode(country);
+      loadCitiesForCountry(country);
+    }
+  }
+  document.getElementById("inq-country")?.addEventListener("input", e => changeCountry(e.target.value));
 
   /* 6. Accessible Form Validation (:user-invalid + ARIA live sync) & Submit */
   const form = document.getElementById("inquiry-form");
@@ -916,9 +884,13 @@
     const resultBox = document.getElementById("form-result");
     const submitBtn = form.querySelector('button[type="submit"]');
 
+    form.addEventListener("input", () => {
+      resultBox.hidden = true;
+      resultBox.replaceChildren();
+    });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (submitBtn.disabled) return;
 
       const fd = new FormData(form);
       const name = String(fd.get("name") || "").trim();
@@ -928,81 +900,54 @@
       const dial = String(fd.get("country_code") || "").trim();
       const phone = String(fd.get("phone") || "").trim();
       const contactNo = phone ? [dial, phone].filter(Boolean).join(" ") : "Not provided";
-      const service = String(fd.get("service") || "General Project");
+      const requestedService = String(fd.get("service") || "General Project");
       const message = String(fd.get("message") || "").trim();
 
       const summary = [
-        "New Phase 1 Inquiry — Nexzas Intelligence",
+        "New project inquiry — Nexzas Intelligence",
         `Name: ${name}`,
         `Email: ${email}`,
         `Contact No: ${contactNo}`,
         `Country: ${country}`,
         `City: ${city}`,
-        `Track: ${service}`,
+        `Track: ${requestedService}`,
         `Summary: ${message}`
       ].join("\n");
 
-      if (cfg.formEndpoint) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-        try {
-          const payload = new FormData(form);
-          if (phone) payload.set("contact_no", contactNo);
-          payload.delete("country_code");
-          payload.delete("phone");
-          payload.append("_subject", `New Inquiry: ${service} — ${name}`);
-          if (cfg.formEndpoint.includes("formsubmit.co")) {
-            payload.append("_template", "table");
-            payload.append("_captcha", "false");
-          }
-          const res = await fetch(cfg.formEndpoint, {
-            method: "POST",
-            body: payload,
-            headers: { Accept: "application/json" }
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.ok === false || data.success === "false" || data.success === false) {
-            throw new Error(data.message || "Form submission failed");
-          }
-          if (resultBox) {
-            const waFollow = cfg.whatsappNumber
-              ? ` <a class="btn btn-outline-light btn-sm" style="margin-top:0.65rem;" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Also Ping on WhatsApp</a>`
-              : "";
-            resultBox.hidden = false;
-            resultBox.innerHTML = `<h4>Inquiry sent — thank you, ${escapeHtml(name)}.</h4><p>We received your brief and will reply to <strong>${escapeHtml(email)}</strong> within 1 business day.</p>${waFollow}`;
-            resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-          form.reset();
-          if (dialInputEl) dialInputEl.value = "";
-          if (cityHint) cityHint.textContent = "Select a country first";
-          if (phoneHint) phoneHint.textContent = "Country code updates automatically when you select a country";
-          countryCombo?.syncClearBtn?.();
-          cityCombo?.syncClearBtn?.();
-        } catch (_) {
-          if (resultBox) {
-            const waFollow = cfg.whatsappNumber
-              ? `<a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Send via WhatsApp</a>`
-              : "";
-            resultBox.hidden = false;
-            resultBox.innerHTML = `<h4>Quick handoff ready</h4><p>Send your brief directly via email or WhatsApp below:</p><div class="btn-group"><a class="btn btn-primary btn-sm" href="mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(`Project Inquiry: ${service} — ${name}`)}&body=${encodeURIComponent(summary)}">Send via Email App</a>${waFollow}</div>`;
-            resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Start Phase 1 — Pay Later";
+      if (phone) fd.set("contact_no", contactNo);
+      fd.delete("country_code");
+      fd.delete("phone");
+      fd.append("_subject", `New inquiry: ${requestedService} — ${name}`);
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      resultBox.hidden = true;
+      try {
+        const response = await fetch(form.action, {
+          method: "POST", body: fd, headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(15000)
+        });
+        const data = await response.json();
+        if (!response.ok || data.ok === false || data.success === false || data.errors?.length) {
+          throw new Error("Delivery failed");
         }
-        return;
-      }
-
-      const mailtoHref = `mailto:${encodeURIComponent(cfg.email)}?subject=${encodeURIComponent(`Phase 1 Inquiry: ${service} — ${name}`)}&body=${encodeURIComponent(summary)}`;
-      const waBtn = cfg.whatsappNumber
-        ? `<a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Send via WhatsApp</a>`
-        : "";
-
-      if (resultBox) {
+        resultBox.innerHTML = `<h4>Thanks, ${escapeHtml(name)}.</h4><p>Your inquiry was sent. We’ll reply to <strong>${escapeHtml(email)}</strong> within one business day.</p>`;
+        signalContact("inquiry_sent");
+        form.reset();
+        changeCountry("");
+        countryCombo?.syncClearBtn();
+        cityCombo?.syncClearBtn();
+        updateContact();
+      } catch {
+        signalContact("inquiry_unconfirmed");
+        const emailLink = "mailto:" + cfg.email + "?subject=" + encodeURIComponent("Project inquiry: " + requestedService) + "&body=" + encodeURIComponent(summary);
+        const whatsapp = cfg.whatsappNumber
+          ? `<a class="btn btn-outline-light btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${cfg.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(summary)}">Send via WhatsApp</a>` : "";
+        resultBox.innerHTML = `<h4>We couldn’t confirm delivery.</h4><p>Your entries are still here. Retry or share your brief directly.</p><div class="btn-group"><a class="btn btn-primary btn-sm" href="${emailLink}">Send via email</a>${whatsapp}</div>`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send project brief";
         resultBox.hidden = false;
-        resultBox.innerHTML = `<h4>Your brief is ready, ${escapeHtml(name)}.</h4><p>Send it below — we respond within 1 business day with times for your 10-minute scope call.</p><div class="btn-group"><a class="btn btn-primary btn-sm" href="${mailtoHref}">Send via Email App</a>${waBtn}</div>`;
-        resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        resultBox.scrollIntoView({ block: "nearest" });
       }
     });
   }
